@@ -1,0 +1,127 @@
+from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, 
+                             QPushButton, QTableWidget, QTableWidgetItem, QLabel, QLineEdit,
+                             QComboBox, QDateEdit, QSpinBox, QDoubleSpinBox, QMessageBox,
+                             QFormLayout, QHeaderView
+                             )
+from PyQt5.QtCore import QDate
+from PyQt5.QtGui import QFont
+
+
+
+class MortalityTab(QWidget):
+    def __init__(self, manager):
+        super().__init__()
+        self.manager = manager
+        self.initUI()
+        
+    def initUI(self):
+        layout = QHBoxLayout()
+        
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Title
+        title = QLabel("Add Mortality Record")
+        title.setFont(QFont("Arial", 14, QFont.Bold))
+        form_layout.addWidget(title)
+        
+        # Mortality form
+        mortality_form = QFormLayout()
+        
+        self.count_input = QSpinBox()
+        self.count_input.setMaximum(1000)
+        self.count_input.setValue(0)
+        mortality_form.addRow("Number of Chickens:", self.count_input)
+        
+        self.reason_input = QLineEdit()
+        mortality_form.addRow("Reason:", self.reason_input)
+        
+        self.loss_input = QDoubleSpinBox()
+        self.loss_input.setMaximum(100000)
+        self.loss_input.setValue(0)
+        self.loss_input.setPrefix("₹")
+        mortality_form.addRow("Loss Amount:", self.loss_input)
+        
+        self.date_input = QDateEdit()
+        self.date_input.setDate(QDate.currentDate())
+        self.date_input.setCalendarPopup(True)
+        mortality_form.addRow("Date:", self.date_input)
+        
+        form_layout.addLayout(mortality_form)
+        
+        # Submit button
+        submit_btn = QPushButton("Record Mortality")
+        submit_btn.clicked.connect(self.record_mortality)
+        form_layout.addWidget(submit_btn)
+        
+        form_widget.setLayout(form_layout)
+        layout.addWidget(form_widget, 1)
+        
+        # Right side - mortality records list
+        list_widget = QWidget()
+        list_layout = QVBoxLayout()
+        
+        list_title = QLabel("Mortality Records")
+        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_layout.addWidget(list_title)
+        
+        # Refresh button
+        refresh_btn = QPushButton("Refresh Records")
+        refresh_btn.clicked.connect(self.refresh_mortality_records)
+        list_layout.addWidget(refresh_btn)
+        
+        self.mortality_table = QTableWidget()
+        self.mortality_table.setColumnCount(5)
+        self.mortality_table.setHorizontalHeaderLabels(["ID", "Date", "Count", "Reason", "Loss Amount"])
+        self.mortality_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        list_layout.addWidget(self.mortality_table)
+        
+        list_widget.setLayout(list_layout)
+        layout.addWidget(list_widget, 2)
+        
+        self.setLayout(layout)
+        
+        self.refresh_mortality_records()
+    
+    def record_mortality(self):
+        count = self.count_input.value()
+        reason = self.reason_input.text()
+        loss_amount = self.loss_input.value()
+        date = self.date_input.date().toString("yyyy-MM-dd")
+        
+        if count <= 0:
+            QMessageBox.warning(self, "Warning", "Please enter a valid number of chickens.")
+            return
+        
+        try:
+            record_id = self.manager.add_mortality_record(date, count, reason, loss_amount)
+            QMessageBox.information(self, "Success", f"Mortality recorded successfully! ID: {record_id}")
+            
+            # Clear form
+            self.count_input.setValue(0)
+            self.reason_input.clear()
+            self.loss_input.setValue(0)
+            
+            self.refresh_mortality_records()
+            
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to record mortality: {str(e)}")
+    
+    def refresh_mortality_records(self):
+        try:
+            self.mortality_table.setRowCount(0)
+            records = self.manager.get_mortality_records()
+            
+            for record in records:
+                row = self.mortality_table.rowCount()
+                self.mortality_table.insertRow(row)
+                
+                self.mortality_table.setItem(row, 0, QTableWidgetItem(str(record['id'])))
+                self.mortality_table.setItem(row, 1, QTableWidgetItem(str(record['date'])))
+                self.mortality_table.setItem(row, 2, QTableWidgetItem(str(record['count'])))
+                self.mortality_table.setItem(row, 3, QTableWidgetItem(record['reason']))
+                self.mortality_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(record['loss_amount'])))
+                
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load mortality records: {str(e)}")

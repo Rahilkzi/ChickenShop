@@ -1,0 +1,296 @@
+from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout, 
+                             QPushButton, QTableWidget, QTableWidgetItem, QLabel,
+                             QComboBox,QDoubleSpinBox, QMessageBox,
+                             QFormLayout, QHeaderView, 
+                            )
+from PyQt5.QtGui import QFont
+
+class SalesTab(QWidget):
+    def __init__(self, manager):
+        super().__init__()
+        self.manager = manager
+        self.initUI()
+        
+    def initUI(self):
+        layout = QHBoxLayout()
+        
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Title
+        title = QLabel("Add New Sale")
+        title.setFont(QFont("Arial", 14, QFont.Bold))
+        form_layout.addWidget(title)
+        
+        # Refresh customers button
+        refresh_customers_btn = QPushButton("Refresh Customers")
+        refresh_customers_btn.clicked.connect(self.refresh_customers)
+        form_layout.addWidget(refresh_customers_btn)
+        
+        # Customer selection
+        form_layout.addWidget(QLabel("Customer:"))
+        self.customer_combo = QComboBox()
+        self.customer_combo.addItem("Walk-in Customer", 0)
+        self.refresh_customers()
+        form_layout.addWidget(self.customer_combo)
+        
+        # Items form
+        form_layout.addWidget(QLabel("Items:"))
+        self.items_table = QTableWidget()
+        self.items_table.setColumnCount(4)
+        self.items_table.setHorizontalHeaderLabels(["Product", "Quantity", "Unit Price", "Total"])
+        self.items_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        form_layout.addWidget(self.items_table)
+        
+        # Add item button
+        add_item_btn = QPushButton("Add Item")
+        add_item_btn.clicked.connect(self.add_item_row)
+        form_layout.addWidget(add_item_btn)
+        
+        # Payment details
+        form_layout.addWidget(QLabel("Payment Details:"))
+        
+        payment_layout = QFormLayout()
+        self.payment_method = QComboBox()
+        self.payment_method.addItems(["Cash", "Card", "Mobile Payment"])
+        self.payment_method.currentTextChanged.connect(self.on_payment_method_changed)
+        payment_layout.addRow("Method:", self.payment_method)
+        
+        self.paid_amount = QDoubleSpinBox()
+        self.paid_amount.setMaximum(100000)
+        self.paid_amount.setValue(0)
+        self.paid_amount.setPrefix("₹")
+        self.paid_amount.valueChanged.connect(self.on_paid_amount_changed)
+        payment_layout.addRow("Paid Amount:", self.paid_amount)
+        
+        self.due_amount_label = QLabel("₹0.00")
+        payment_layout.addRow("Due Amount:", self.due_amount_label)
+        
+        form_layout.addLayout(payment_layout)
+        
+        # Total amount
+        self.total_label = QLabel("Total: ₹0.00")
+        form_layout.addWidget(self.total_label)
+        
+        # Submit button
+        submit_btn = QPushButton("Record Sale")
+        submit_btn.clicked.connect(self.record_sale)
+        form_layout.addWidget(submit_btn)
+        
+        form_widget.setLayout(form_layout)
+        layout.addWidget(form_widget, 1)
+        
+        # Right side - recent sales
+        sales_widget = QWidget()
+        sales_layout = QVBoxLayout()
+        
+        sales_title = QLabel("Recent Sales")
+        sales_title.setFont(QFont("Arial", 14, QFont.Bold))
+        sales_layout.addWidget(sales_title)
+        
+        # Refresh sales button
+        refresh_sales_btn = QPushButton("Refresh Sales")
+        refresh_sales_btn.clicked.connect(self.update_recent_sales)
+        sales_layout.addWidget(refresh_sales_btn)
+        
+        self.sales_table = QTableWidget()
+        self.sales_table.setColumnCount(6)
+        self.sales_table.setHorizontalHeaderLabels(["ID", "Date", "Customer", "Amount", "Paid", "Due"])
+        self.sales_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        sales_layout.addWidget(self.sales_table)
+        
+        sales_widget.setLayout(sales_layout)
+        layout.addWidget(sales_widget, 1)
+        
+        self.setLayout(layout)
+        
+        # Add initial item row
+        self.add_item_row()
+        self.update_recent_sales()
+    
+    def refresh_customers(self):
+        self.customer_combo.clear()
+        self.customer_combo.addItem("Walk-in Customer", 0)
+        customers = self.manager.get_customers()
+        for customer in customers:
+            self.customer_combo.addItem(customer['name'], customer['id'])
+    
+    def add_item_row(self):
+        row = self.items_table.rowCount()
+        self.items_table.insertRow(row)
+        
+        product_combo = QComboBox()
+        products = self.manager.get_products()
+        for product in products:
+            product_combo.addItem(f"{product['name']} (₹{product['price']}/{product['unit']})", product)
+        product_combo.currentIndexChanged.connect(self.update_item_price)
+        
+        quantity_input = QDoubleSpinBox()
+        quantity_input.setMaximum(1000)
+        quantity_input.setValue(1)
+        quantity_input.valueChanged.connect(self.update_item_total)
+        
+        price_input = QDoubleSpinBox()
+        price_input.setMaximum(1000)
+        price_input.setValue(0)
+        price_input.setPrefix("₹")
+        price_input.valueChanged.connect(self.update_item_total)
+        
+        total_label = QLabel("₹0.00")
+        
+        self.items_table.setCellWidget(row, 0, product_combo)
+        self.items_table.setCellWidget(row, 1, quantity_input)
+        self.items_table.setCellWidget(row, 2, price_input)
+        self.items_table.setCellWidget(row, 3, total_label)
+        
+        # Set the price based on the selected product
+        if product_combo.count() > 0:
+            product = product_combo.currentData()
+            price_input.setValue(product['price'])
+    
+    def update_item_price(self):
+        sender = self.sender()
+        if not sender:
+            return
+        
+        row = self.get_widget_row(sender)
+        if row is None:
+            return
+        
+        product_combo = self.items_table.cellWidget(row, 0)
+        price_input = self.items_table.cellWidget(row, 2)
+        
+        product = product_combo.currentData()
+        if product:
+            price_input.setValue(product['price'])
+    
+    def update_item_total(self):
+        sender = self.sender()
+        if not sender:
+            return
+        
+        row = self.get_widget_row(sender)
+        if row is None:
+            return
+        
+        quantity_input = self.items_table.cellWidget(row, 1)
+        price_input = self.items_table.cellWidget(row, 2)
+        total_label = self.items_table.cellWidget(row, 3)
+        
+        quantity = quantity_input.value()
+        price = price_input.value()
+        total = quantity * price
+        
+        total_label.setText("₹{:.2f}".format(total))
+        self.update_total()
+    
+    def get_widget_row(self, widget):
+        for row in range(self.items_table.rowCount()):
+            for col in range(self.items_table.columnCount()):
+                if self.items_table.cellWidget(row, col) == widget:
+                    return row
+        return None
+    
+    def update_total(self):
+        total = 0
+        for row in range(self.items_table.rowCount()):
+            total_label = self.items_table.cellWidget(row, 3)
+            total_text = total_label.text().replace("₹", "").replace(",", "")
+            try:
+                total += float(total_text)
+            except ValueError:
+                pass
+        
+        self.total_label.setText("Total: ₹{:.2f}".format(total))
+        self.on_paid_amount_changed()
+    
+    def on_paid_amount_changed(self):
+        total_text = self.total_label.text().replace("Total: ₹", "").replace(",", "")
+        try:
+            total = float(total_text)
+            paid = self.paid_amount.value()
+            due = max(0, total - paid)
+            self.due_amount_label.setText("₹{:.2f}".format(due))
+        except ValueError:
+            self.due_amount_label.setText("₹0.00")
+    
+    def on_payment_method_changed(self, method):
+        if method == "Cash":
+            self.paid_amount.setValue(float(self.total_label.text().replace("Total: ₹", "").replace(",", "")))
+            self.paid_amount.setEnabled(False)
+        else:
+            self.paid_amount.setEnabled(True)
+    
+    def record_sale(self):
+        # Get items
+        items = []
+        for row in range(self.items_table.rowCount()):
+            product_combo = self.items_table.cellWidget(row, 0)
+            quantity_input = self.items_table.cellWidget(row, 1)
+            price_input = self.items_table.cellWidget(row, 2)
+            
+            product = product_combo.currentData()
+            quantity = quantity_input.value()
+            price = price_input.value()
+            
+            if product and quantity > 0 and price >= 0:
+                items.append({
+                    'name': product['name'],
+                    'quantity': quantity,
+                    'price': price,
+                    'unit': product['unit']
+                })
+        
+        if not items:
+            QMessageBox.warning(self, "Warning", "Please add at least one item to the sale.")
+            return
+        
+        total_amount = sum(item['quantity'] * item['price'] for item in items)
+        paid_amount = self.paid_amount.value()
+        payment_method = self.payment_method.currentText()
+        customer_id = self.customer_combo.currentData()
+        
+        # Record sale
+        try:
+            sale_id = self.manager.add_sale(customer_id, items, total_amount, paid_amount, payment_method)
+            
+            # Update customer credit if applicable
+            if customer_id and customer_id != 0 and paid_amount < total_amount:
+                due_amount = total_amount - paid_amount
+                success, new_balance = self.manager.update_customer_credit(customer_id, due_amount)
+                
+                if success:
+                    message = f"Sale recorded successfully!\nInvoice #{sale_id}\nCustomer's new credit balance: ₹{new_balance:.2f}"
+                else:
+                    message = f"Sale recorded but failed to update customer credit.\nInvoice #{sale_id}"
+                
+                QMessageBox.information(self, "Success", message)
+            else:
+                QMessageBox.information(self, "Success", f"Sale recorded successfully!\nInvoice #{sale_id}")
+                    
+            # Clear form
+            self.items_table.setRowCount(0)
+            self.add_item_row()
+            self.paid_amount.setValue(0)
+            self.update_recent_sales()
+            
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to record sale: {str(e)}")
+    
+    def update_recent_sales(self):
+        self.sales_table.setRowCount(0)
+        recent_sales = self.manager.get_sales(10)
+        
+        for sale in recent_sales:
+            row = self.sales_table.rowCount()
+            self.sales_table.insertRow(row)
+            
+            customer_name = sale['customer_name'] if sale['customer_name'] else "Walk-in"
+            
+            self.sales_table.setItem(row, 0, QTableWidgetItem(str(sale['id'])))
+            self.sales_table.setItem(row, 1, QTableWidgetItem(sale['date'].strftime('%Y-%m-%d')))
+            self.sales_table.setItem(row, 2, QTableWidgetItem(customer_name))
+            self.sales_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(sale['total_amount'])))
+            self.sales_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(sale['paid_amount'])))
+            self.sales_table.setItem(row, 5, QTableWidgetItem("₹{:.2f}".format(sale['due_amount'])))

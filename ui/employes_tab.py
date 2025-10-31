@@ -1,0 +1,128 @@
+from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, 
+                             QPushButton, QTableWidget, QTableWidgetItem, 
+                             QLabel, QLineEdit, QTextEdit,
+                             QDoubleSpinBox, QMessageBox,
+                             QFormLayout, QHeaderView)
+from PyQt5.QtGui import QFont
+
+
+class EmployeesTab(QWidget):
+    def __init__(self, manager):
+        super().__init__()
+        self.manager = manager
+        self.initUI()
+        
+    def initUI(self):
+        layout = QHBoxLayout()
+        
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Title
+        title = QLabel("Add New Employee")
+        title.setFont(QFont("Arial", 14, QFont.Bold))
+        form_layout.addWidget(title)
+        
+        # Employee form
+        employee_form = QFormLayout()
+        
+        self.name_input = QLineEdit()
+        employee_form.addRow("Name:", self.name_input)
+        
+        self.phone_input = QLineEdit()
+        employee_form.addRow("Phone:", self.phone_input)
+        
+        self.address_input = QTextEdit()
+        self.address_input.setMaximumHeight(80)
+        employee_form.addRow("Address:", self.address_input)
+        
+        self.position_input = QLineEdit()
+        employee_form.addRow("Position:", self.position_input)
+        
+        self.salary_input = QDoubleSpinBox()
+        self.salary_input.setMaximum(100000)
+        self.salary_input.setValue(0)
+        self.salary_input.setPrefix("₹")
+        employee_form.addRow("Salary:", self.salary_input)
+        
+        form_layout.addLayout(employee_form)
+        
+        # Submit button
+        submit_btn = QPushButton("Add Employee")
+        submit_btn.clicked.connect(self.add_employee)
+        form_layout.addWidget(submit_btn)
+        
+        form_widget.setLayout(form_layout)
+        layout.addWidget(form_widget, 1)
+        
+        # Right side - employee list
+        list_widget = QWidget()
+        list_layout = QVBoxLayout()
+        
+        list_title = QLabel("Employees")
+        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_layout.addWidget(list_title)
+        
+        # Refresh button
+        refresh_btn = QPushButton("Refresh Employees")
+        refresh_btn.clicked.connect(self.refresh_employees)
+        list_layout.addWidget(refresh_btn)
+        
+        self.employees_table = QTableWidget()
+        self.employees_table.setColumnCount(5)
+        self.employees_table.setHorizontalHeaderLabels(["ID", "Name", "Phone", "Position", "Salary"])
+        self.employees_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        list_layout.addWidget(self.employees_table)
+        
+        list_widget.setLayout(list_layout)
+        layout.addWidget(list_widget, 2)
+        
+        self.setLayout(layout)
+        
+        self.refresh_employees()
+    
+    def add_employee(self):
+        name = self.name_input.text()
+        phone = self.phone_input.text()
+        address = self.address_input.toPlainText()
+        position = self.position_input.text()
+        salary = self.salary_input.value()
+        
+        if not name or not position:
+            QMessageBox.warning(self, "Warning", "Please enter employee name and position.")
+            return
+        
+        try:
+            employee_id = self.manager.add_employee(name, phone, address, position, salary)
+            QMessageBox.information(self, "Success", f"Employee added successfully! ID: {employee_id}")
+            
+            # Clear form
+            self.name_input.clear()
+            self.phone_input.clear()
+            self.address_input.clear()
+            self.position_input.clear()
+            self.salary_input.setValue(0)
+            
+            self.refresh_employees()
+            
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to add employee: {str(e)}")
+    
+    def refresh_employees(self):
+        try:
+            self.employees_table.setRowCount(0)
+            employees = self.manager.get_employees()
+            
+            for employee in employees:
+                row = self.employees_table.rowCount()
+                self.employees_table.insertRow(row)
+                
+                self.employees_table.setItem(row, 0, QTableWidgetItem(str(employee['id'])))
+                self.employees_table.setItem(row, 1, QTableWidgetItem(employee['name']))
+                self.employees_table.setItem(row, 2, QTableWidgetItem(employee['phone']))
+                self.employees_table.setItem(row, 3, QTableWidgetItem(employee['position']))
+                self.employees_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(employee['salary'])))
+                
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load employees: {str(e)}")

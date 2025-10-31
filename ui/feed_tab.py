@@ -1,0 +1,140 @@
+from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout, 
+                             QPushButton, QTableWidget, QTableWidgetItem, QLabel, QLineEdit,
+                             QDateEdit, QDoubleSpinBox, QMessageBox,
+                             QFormLayout, QHeaderView
+                             )
+from PyQt5.QtCore import QDate
+from PyQt5.QtGui import QFont
+
+class FeedTab(QWidget):
+    def __init__(self, manager):
+        super().__init__()
+        self.manager = manager
+        self.initUI()
+        
+    def initUI(self):
+        layout = QHBoxLayout()
+        
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Title
+        title = QLabel("Add Feed Purchase")
+        title.setFont(QFont("Arial", 14, QFont.Bold))
+        form_layout.addWidget(title)
+        
+        # Feed form
+        feed_form = QFormLayout()
+        
+        self.supplier_input = QLineEdit()
+        feed_form.addRow("Supplier:", self.supplier_input)
+        
+        self.quantity_input = QDoubleSpinBox()
+        self.quantity_input.setMaximum(10000)
+        self.quantity_input.setValue(0)
+        feed_form.addRow("Quantity (kg):", self.quantity_input)
+        
+        self.price_input = QDoubleSpinBox()
+        self.price_input.setMaximum(1000)
+        self.price_input.setValue(0)
+        self.price_input.setPrefix("₹")
+        feed_form.addRow("Price per kg:", self.price_input)
+        
+        self.total_label = QLabel("₹0.00")
+        feed_form.addRow("Total Amount:", self.total_label)
+        
+        self.date_input = QDateEdit()
+        self.date_input.setDate(QDate.currentDate())
+        self.date_input.setCalendarPopup(True)
+        feed_form.addRow("Date:", self.date_input)
+        
+        form_layout.addLayout(feed_form)
+        
+        # Connect signals
+        self.quantity_input.valueChanged.connect(self.update_total)
+        self.price_input.valueChanged.connect(self.update_total)
+        
+        # Submit button
+        submit_btn = QPushButton("Record Purchase")
+        submit_btn.clicked.connect(self.record_purchase)
+        form_layout.addWidget(submit_btn)
+        
+        form_widget.setLayout(form_layout)
+        layout.addWidget(form_widget, 1)
+        
+        # Right side - feed purchases list
+        list_widget = QWidget()
+        list_layout = QVBoxLayout()
+        
+        list_title = QLabel("Feed Purchases")
+        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_layout.addWidget(list_title)
+        
+        # Refresh button
+        refresh_btn = QPushButton("Refresh Purchases")
+        refresh_btn.clicked.connect(self.refresh_feed_purchases)
+        list_layout.addWidget(refresh_btn)
+        
+        self.feed_table = QTableWidget()
+        self.feed_table.setColumnCount(6)
+        self.feed_table.setHorizontalHeaderLabels(["ID", "Date", "Supplier", "Quantity", "Price/kg", "Total"])
+        self.feed_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        list_layout.addWidget(self.feed_table)
+        
+        list_widget.setLayout(list_layout)
+        layout.addWidget(list_widget, 2)
+        
+        self.setLayout(layout)
+        
+        self.refresh_feed_purchases()
+    
+    def update_total(self):
+        quantity = self.quantity_input.value()
+        price = self.price_input.value()
+        total = quantity * price
+        self.total_label.setText("₹{:.2f}".format(total))
+    
+    def record_purchase(self):
+        supplier = self.supplier_input.text()
+        quantity = self.quantity_input.value()
+        price_per_unit = self.price_input.value()
+        total_amount = quantity * price_per_unit
+        date = self.date_input.date().toString("yyyy-MM-dd")
+        
+        if not supplier or quantity <= 0 or price_per_unit <= 0:
+            QMessageBox.warning(self, "Warning", "Please fill all fields with valid values.")
+            return
+        
+        try:
+            purchase_id = self.manager.add_feed_purchase(supplier, quantity, price_per_unit, total_amount, date)
+            QMessageBox.information(self, "Success", f"Feed purchase recorded successfully! ID: {purchase_id}")
+            
+            # Clear form
+            self.supplier_input.clear()
+            self.quantity_input.setValue(0)
+            self.price_input.setValue(0)
+            
+            self.refresh_feed_purchases()
+            
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to record purchase: {str(e)}")
+    
+    def refresh_feed_purchases(self):
+        try:
+            self.feed_table.setRowCount(0)
+            purchases = self.manager.get_feed_purchases()
+            
+            for purchase in purchases:
+                row = self.feed_table.rowCount()
+                self.feed_table.insertRow(row)
+                
+                self.feed_table.setItem(row, 0, QTableWidgetItem(str(purchase['id'])))
+                self.feed_table.setItem(row, 1, QTableWidgetItem(str(purchase['date'])))
+                self.feed_table.setItem(row, 2, QTableWidgetItem(purchase['supplier']))
+                self.feed_table.setItem(row, 3, QTableWidgetItem(str(purchase['quantity'])))
+                self.feed_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(purchase['price_per_unit'])))
+                self.feed_table.setItem(row, 5, QTableWidgetItem("₹{:.2f}".format(purchase['total_amount'])))
+                
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load feed purchases: {str(e)}")
