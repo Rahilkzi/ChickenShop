@@ -1,9 +1,9 @@
 from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QTableWidget, QTableWidgetItem, QLabel, QLineEdit,
                              QDateEdit, QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView
+                             QFormLayout, QHeaderView,QComboBox
                              )
-from PyQt5.QtCore import QDate
+from PyQt5.QtCore import (QDate, Qt)
 from PyQt5.QtGui import QFont
 
 class FeedTab(QWidget):
@@ -27,7 +27,17 @@ class FeedTab(QWidget):
         # Feed form
         feed_form = QFormLayout()
         
-        self.supplier_input = QLineEdit()
+        self.supplier_input = QComboBox()
+        self.supplier_input.setEditable(False)
+        self.default_supplier = "Shetye"
+        self.supplier_input.addItems([
+            self.default_supplier,
+            "XYZ Traders",
+            "Local Market"
+        ])
+
+        self.supplier_input.setCurrentText(self.default_supplier)
+
         feed_form.addRow("Supplier:", self.supplier_input)
         
         self.quantity_input = QDoubleSpinBox()
@@ -77,13 +87,48 @@ class FeedTab(QWidget):
         list_layout.addWidget(refresh_btn)
         
         self.feed_table = QTableWidget()
-        self.feed_table.setColumnCount(6)
-        self.feed_table.setHorizontalHeaderLabels(["ID", "Date", "Supplier", "Quantity", "Price/kg", "Total"])
+        self.feed_table.setColumnCount(5)
+        self.feed_table.setHorizontalHeaderLabels(["Date", "Supplier", "Quantity", "Price/kg", "Total"])
+        self.feed_table.setSortingEnabled(True)
+        self.feed_table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.feed_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        list_layout.addWidget(self.feed_table)
-        
+        # list_layout.addWidget(self.feed_table)
         list_widget.setLayout(list_layout)
         layout.addWidget(list_widget, 2)
+        
+        
+        # Subtotal display
+        table_container = QWidget()
+        table_layout = QVBoxLayout(table_container)
+        table_layout.setContentsMargins(0, 0, 0, 0)
+        table_layout.setSpacing(0)
+
+        table_layout.addWidget(self.feed_table)
+
+        # ---- Sticky footer ----
+        footer = QWidget()
+        footer_layout = QHBoxLayout(footer)
+        footer_layout.setContentsMargins(12, 6, 12, 6)
+
+        footer_label = QLabel("SUB TOTAL")
+        footer_label.setFont(QFont("Arial", 10, QFont.Bold))
+
+        self.subtotal_value = QLabel("₹0.00")
+        self.subtotal_value.setFont(QFont("Arial", 10, QFont.Bold))
+        self.subtotal_value.setAlignment(Qt.AlignRight)
+
+        footer_layout.addWidget(footer_label)
+        footer_layout.addStretch()
+        footer_layout.addWidget(self.subtotal_value)
+
+        footer.setStyleSheet("""
+            background-color: #f2f2f2;
+            border-top: 1px solid #c0c0c0;
+        """)
+
+        table_layout.addWidget(footer)
+
+        list_layout.addWidget(table_container)
         
         self.setLayout(layout)
         
@@ -94,9 +139,31 @@ class FeedTab(QWidget):
         price = self.price_input.value()
         total = quantity * price
         self.total_label.setText("₹{:.2f}".format(total))
+        
+    def make_numeric_item(self, text, value):
+        item = QTableWidgetItem(text)
+        item.setData(Qt.UserRole, value)   # real numeric value
+        item.setTextAlignment(Qt.AlignRight)
+        return item
+
+        
     
+    def update_subtotal(self):
+        subtotal = 0.0
+
+        for row in range(self.feed_table.rowCount()):
+            item = self.feed_table.item(row, 4)  # TOTAL column
+            if item:
+                try:
+                    subtotal += float(item.text().replace("₹", "").strip())
+                except ValueError:
+                    pass
+
+        self.subtotal_value.setText(f"₹{subtotal:.2f}")
+
+        
     def record_purchase(self):
-        supplier = self.supplier_input.text()
+        supplier = self.supplier_input.currentText()
         quantity = self.quantity_input.value()
         price_per_unit = self.price_input.value()
         total_amount = quantity * price_per_unit
@@ -111,7 +178,10 @@ class FeedTab(QWidget):
             QMessageBox.information(self, "Success", f"Feed purchase recorded successfully! ID: {purchase_id}")
             
             # Clear form
-            self.supplier_input.clear()
+            # self.supplier_input.clear()
+            self.supplier_input.setCurrentText(self.default_supplier)
+
+
             self.quantity_input.setValue(0)
             self.price_input.setValue(0)
             
@@ -119,22 +189,40 @@ class FeedTab(QWidget):
             
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to record purchase: {str(e)}")
-    
+        
     def refresh_feed_purchases(self):
         try:
+            self.feed_table.setSortingEnabled(False)
             self.feed_table.setRowCount(0)
+
             purchases = self.manager.get_feed_purchases()
-            
+
             for purchase in purchases:
                 row = self.feed_table.rowCount()
                 self.feed_table.insertRow(row)
-                
-                self.feed_table.setItem(row, 0, QTableWidgetItem(str(purchase['id'])))
-                self.feed_table.setItem(row, 1, QTableWidgetItem(str(purchase['date'])))
-                self.feed_table.setItem(row, 2, QTableWidgetItem(purchase['supplier']))
-                self.feed_table.setItem(row, 3, QTableWidgetItem(str(purchase['quantity'])))
-                self.feed_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(purchase['price_per_unit'])))
-                self.feed_table.setItem(row, 5, QTableWidgetItem("₹{:.2f}".format(purchase['total_amount'])))
-                
+
+                self.feed_table.setItem(row, 0, QTableWidgetItem(purchase['date'].strftime("%d-%m-%Y")))
+                self.feed_table.setItem(row, 1, QTableWidgetItem(purchase['supplier']))
+
+                self.feed_table.setItem(
+                    row, 2,
+                    self.make_numeric_item(f"{purchase['quantity']:.2f}", purchase['quantity'])
+                )
+
+                self.feed_table.setItem(
+                    row, 3,
+                    self.make_numeric_item(f"₹{purchase['price_per_unit']:.2f}", purchase['price_per_unit'])
+                )
+
+                self.feed_table.setItem(
+                    row, 4,
+                    self.make_numeric_item(f"₹{purchase['total_amount']:.2f}", purchase['total_amount'])
+                )
+
+
+            self.feed_table.setSortingEnabled(True)
+            self.feed_table.sortItems(0, Qt.AscendingOrder)
+            self.update_subtotal()
+
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load feed purchases: {str(e)}")

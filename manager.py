@@ -3,6 +3,8 @@ from datetime import datetime, date
 from fpdf import FPDF
 from database import MySQLDatabase
 
+from decimal import Decimal
+
 
 class ChickenShopManagement:
     def __init__(self):
@@ -134,6 +136,7 @@ class ChickenShopManagement:
                 SET credit_balance = credit_balance + %s 
                 WHERE id = %s""", (amount, customer_id))
             
+            
             # Get new balance
             cur.execute("SELECT credit_balance FROM customers WHERE id = %s", (customer_id,))
             new_balance = cur.fetchone()[0]
@@ -153,14 +156,81 @@ class ChickenShopManagement:
 
     
     
-    def add_credit_payment(self, customer_id, amount, payment_date):
-        customer = self.get_customer(customer_id)
-        if customer and customer['credit_balance'] >= amount:
-            self.update_customer_credit(customer_id, -amount)
-            self.add_expense("Credit Payment", f"Credit payment from {customer['name']}", -amount, payment_date)
-            return True
-        return False
+    # def add_credit_payment(self, customer_id, amount, payment_date):
+    #     customer = self.get_customer(customer_id)
+    #     if customer and customer['credit_balance'] >= amount:
+    #         self.update_customer_credit(customer_id, -amount)
+    #         self.add_expense("Credit Payment", f"Credit payment from {customer['name']}", -amount, payment_date)
+    #         return True
+    #     return False
     
+    
+    def add_credit_payment(self, customer_id, amount, payment_date):
+        connection = self.db.get_connection()
+        cur = connection.cursor(dictionary=True)
+
+        customer = self.get_customer(customer_id)
+        if not customer:
+            print("❌ Customer not found.")
+            cur.close()
+            connection.close()
+            return False
+
+        if customer['credit_balance'] < amount:
+            print("❌ Not enough credit balance.")
+            cur.close()
+            connection.close()
+            return False
+
+        # Deduct from customer credit balance
+        self.update_customer_credit(customer_id, -amount)
+
+        # Log the credit payment as an expense
+        self.add_expense(
+            "Credit Payment",
+            f"Credit payment from {customer['name']}",
+            -amount,
+            payment_date
+        )
+
+        # Apply the payment to the customer's due sales
+        remaining_amount = Decimal(amount)
+
+        while remaining_amount > 0:
+            cur.execute("""
+                SELECT id, due_amount
+                FROM sales
+                WHERE customer_id = %s AND due_amount > 0
+                ORDER BY date DESC, id DESC
+                LIMIT 1;
+            """, (customer_id,))
+            latest_due = cur.fetchone()
+
+            if not latest_due:
+                print(f"✅ All dues cleared for {customer['name']}.")
+                break
+
+            sale_id = latest_due['id']
+            due_amount = float(latest_due['due_amount'])
+            deduct = min(remaining_amount, Decimal(due_amount))
+
+            cur.execute("""
+                UPDATE sales
+                SET due_amount = GREATEST(due_amount - %s, 0)
+                WHERE id = %s;
+            """, (deduct, sale_id))
+
+            print(f"💰 Applied ₹{deduct} to sale ID {sale_id} (previous due ₹{due_amount})")
+
+            remaining_amount -= deduct
+
+        connection.commit()
+        cur.close()
+        connection.close()
+
+        print(f"✅ Credit payment of ₹{amount} applied successfully for {customer['name']}.")
+        return True
+
     
     def add_sale(self, customer_id, items, total_amount, paid_amount, payment_method="Cash"):
         connection = self.db.get_connection()
