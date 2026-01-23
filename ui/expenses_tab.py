@@ -90,6 +90,8 @@ class ExpensesTab(QWidget):
         self.refresh_expenses()
     
     def record_expense(self):
+        feed_id = None
+        mortality_id = None
         expense_type = self.type_input.currentText()
         description = self.description_input.text()
         amount = self.amount_input.value()
@@ -100,7 +102,7 @@ class ExpensesTab(QWidget):
             return
         
         try:
-            expense_id = self.manager.add_expense(expense_type, description, amount, date)
+            expense_id = self.manager.add_expense(feed_id, mortality_id, expense_type, description, amount, date)
             QMessageBox.information(self, "Success", f"Expense recorded successfully! ID: {expense_id}")
             
             # Clear form
@@ -127,10 +129,18 @@ class ExpensesTab(QWidget):
                 self.expenses_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(expense['amount'])))
                 
                 delete_btn = QPushButton("Delete")
-                delete_btn.clicked.connect(
-                    lambda _, eid=expense["id"]: self.delete_expense(eid)
-                )   
+
+                # Disable if system-linked
+                if expense["feed_id"] is not None or expense["mortality_id"] is not None:
+                    delete_btn.setEnabled(False)
+                    delete_btn.setToolTip("System-linked expenses cannot be deleted")
+                else:
+                    delete_btn.clicked.connect(
+                        lambda _, eid=expense["id"]: self.delete_expense(eid)
+                    )
+
                 self.expenses_table.setCellWidget(row, 4, delete_btn)
+
             
             self.expenses_table.sortItems(0, Qt.AscendingOrder)
                 
@@ -144,12 +154,28 @@ class ExpensesTab(QWidget):
             "Are you sure you want to delete this expense?",
             QMessageBox.Yes | QMessageBox.No
         )
-        
+
         if confirm == QMessageBox.Yes:
             try:
-                self.manager.delete_expense(expense_id)
-                QMessageBox.information(self, "Success", "Expense deleted successfully.")
-                self.refresh_expenses()
+                success, message = self.manager.delete_expense(expense_id)
+
+                if success:
+                    QMessageBox.information(
+                        self,
+                        "Success",
+                        "Expense deleted successfully."
+                    )
+                    self.refresh_expenses()
+                else:
+                    QMessageBox.warning(
+                        self,
+                        "Deletion Blocked",
+                        message
+                    )
+
             except Exception as e:
-                QMessageBox.critical(self, "Error", f"Failed to delete expense: {str(e)}")
-                
+                QMessageBox.critical(
+                    self,
+                    "Error",
+                    f"Failed to delete expense: {str(e)}"
+                )

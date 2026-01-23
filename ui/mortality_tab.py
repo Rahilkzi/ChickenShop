@@ -149,14 +149,14 @@ class MortalityTab(QWidget):
         confirm = QMessageBox.question(
             self,
             "Confirm Deletion",
-            "Are you sure you want to delete this mortality record?",
+            "Are you sure you want to delete this mortality and expense record?",
             QMessageBox.Yes | QMessageBox.No
         )
         
         if confirm == QMessageBox.Yes:
             try:
                 self.manager.delete_mortality_record(record_id)
-                QMessageBox.information(self, "Success", "Mortality record deleted successfully.")
+                QMessageBox.information(self, "Success", "Mortality and expense record deleted successfully.")
                 self.refresh_mortality_records()
             except Exception as e:
                 QMessageBox.critical(self, "Error", f"Failed to delete mortality record: {str(e)}")

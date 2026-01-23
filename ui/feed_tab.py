@@ -251,7 +251,7 @@ class FeedTab(QWidget):
         reply = QMessageBox.warning(
             self,
             "Delete Feed Purchase",
-            "Are you sure you want to delete this feed purchase?\n\nThis action cannot be undone.",
+            "Are you sure you want to delete this feed purchase and its expense?\n\nThis action cannot be undone.",
             QMessageBox.Yes | QMessageBox.No,
             QMessageBox.No
         )
@@ -259,7 +259,7 @@ class FeedTab(QWidget):
         if reply == QMessageBox.Yes:
             try:
                 self.manager.delete_feed_purchase(purchase_id)
-                QMessageBox.information(self, "Success", "Feed purchase deleted successfully.")
+                QMessageBox.information(self, "Success", "Feed purchase and its expense deleted successfully.")
                 self.refresh_feed_purchases()
             except Exception as e:
                 QMessageBox.critical(self, "Error", f"Failed to delete feed purchase: {str(e)}")    

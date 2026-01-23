@@ -202,7 +202,11 @@ class ChickenShopManagement:
         self.update_customer_credit(customer_id, -amount)
 
         # Log the credit payment as an expense
+        feed_id = None
+        mortality_id = None
         self.add_expense(
+            feed_id,
+            mortality_id,
             "Credit Payment",
             f"Credit payment from {customer['name']}",
             -amount,
@@ -424,24 +428,32 @@ class ChickenShopManagement:
         connection = self.db.get_connection()
         cursor = connection.cursor()
         cursor.execute(
-            "INSERT INTO feed_purchases (date, supplier, quantity, price_per_unit, total_amount) VALUES (%s, %s, %s, %s, %s)",
+            "INSERT INTO feed_purchases ( date, supplier, quantity, price_per_unit, total_amount) VALUES (%s, %s, %s, %s, %s)",
             (purchase_date, supplier, quantity, price_per_unit, total_amount)
         )
         connection.commit()
         purchase_id = cursor.lastrowid
+        mortality_id = None
         cursor.close()
         connection.close()
         
         # Add to expenses
-        self.add_expense("Feed Purchase", f"Feed purchase from {supplier}", total_amount, purchase_date)
+        self.add_expense(purchase_id, mortality_id, "Feed Purchase", f"Feed purchase from {supplier}", total_amount, purchase_date)
         
         return purchase_id
     
     def delete_feed_purchase(self, purchase_id):
         connection = self.db.get_connection()
         cursor = connection.cursor()
+        
+            # Safety check: purchase has expenses?
         cursor.execute(
             "DELETE FROM feed_purchases WHERE id = %s",
+            (purchase_id,)
+        )
+        
+        cursor.execute(
+            "DELETE FROM expenses WHERE feed_id = %s",
             (purchase_id,)
         )
         connection.commit()
@@ -467,22 +479,27 @@ class ChickenShopManagement:
             (record_date, count, reason, loss_amount)
         )
         connection.commit()
-        record_id = cursor.lastrowid
+        mortality_record_id = cursor.lastrowid
+        feed_id = None
         cursor.close()
         connection.close()
         
         # Add to expenses if loss amount is specified
         if loss_amount > 0:
-            self.add_expense("Mortality Loss", f"Mortality: {reason}", loss_amount, record_date)
+            self.add_expense(feed_id, mortality_record_id,"Mortality Loss", f"Mortality: {reason}", loss_amount, record_date)
             
-        return record_id
+        return mortality_record_id
     
-    def delete_mortality_record(self, record_id):
+    def delete_mortality_record(self, mortality_record_id):
         connection = self.db.get_connection()
         cursor = connection.cursor()
         cursor.execute(
             "DELETE FROM mortality_records WHERE id = %s",
-            (record_id,)
+            (mortality_record_id,)
+        )
+        cursor.execute(
+            "DELETE FROM expenses WHERE mortality_id = %s",
+            (mortality_record_id,)
         )
         connection.commit()
         cursor.close()
@@ -499,12 +516,12 @@ class ChickenShopManagement:
         return records
     
     # Miscellaneous Expenses
-    def add_expense(self, feed_id, expense_type, description, amount, expense_date):
+    def add_expense(self, feed_id, mortality_id, expense_type, description, amount, expense_date):
         connection = self.db.get_connection()
         cursor = connection.cursor()
         cursor.execute(
-            "INSERT INTO expenses (feed_id, date, type, description, amount) VALUES (%s, %s, %s, %s, %s)",
-            (feed_id, expense_date, expense_type, description, amount)
+            "INSERT INTO expenses (feed_id, mortality_id, date, type, description, amount) VALUES (%s, %s, %s, %s, %s, %s)",
+            (feed_id, mortality_id, expense_date, expense_type, description, amount)
         )
         connection.commit()
         expense_id = cursor.lastrowid
@@ -517,22 +534,40 @@ class ChickenShopManagement:
         connection = self.db.get_connection()
         cursor = connection.cursor()
 
-        # Safety check: customer has sales?
-        # cursor.execute(
-        #     "SELECT COUNT(*) FROM sales WHERE customer_id = %s",
-        #     (customer_id,)
-        # )
-        # if cursor.fetchone()[0] > 0:
-        #     return False, "Customer has sales records and cannot be deleted."
+        # Fetch linkage columns
+        cursor.execute(
+            "SELECT feed_id, mortality_id FROM expenses WHERE id = %s",
+            (expense_id,)
+        )
+        row = cursor.fetchone()
 
+        # Safety check: expense must exist
+        if row is None:
+            cursor.close()
+            connection.close()
+            return False, "Expense not found."
+
+        feed_id, mortality_id = row
+
+        # Safety check: block system-linked expenses
+        if feed_id is not None:
+            return False, "Feed-related expenses cannot be deleted."
+
+        if mortality_id is not None:
+            return False, "Mortality-related expenses cannot be deleted."
+
+        # Safe to delete
         cursor.execute(
             "DELETE FROM expenses WHERE id = %s",
             (expense_id,)
         )
+
         connection.commit()
         cursor.close()
         connection.close()
+
         return True, None
+
     
     def get_expenses(self):
         connection = self.db.get_connection()
@@ -648,3 +683,46 @@ class ChickenShopManagement:
         }
         
         return summary
+    
+
+   
+    # Advanced query methods
+    def get_customer_sales_summary(self, customer_id):
+        connection = self.get_connection()
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute('''
+            SELECT 
+                c.name,
+                COUNT(s.id) as total_orders,
+                SUM(s.total_amount) as total_spent,
+                SUM(s.due_amount) as total_due,
+                MAX(s.date) as last_order_date
+            FROM customers c
+            LEFT JOIN sales s ON c.id = s.customer_id
+            WHERE c.id = %s
+            GROUP BY c.id
+        ''', (customer_id,))
+        summary = cursor.fetchone()
+        cursor.close()
+        connection.close()
+        return summary
+    
+    def get_product_sales_report(self, start_date, end_date):
+        connection = self.get_connection()
+        cursor = connection.cursor(dictionary=True)
+        cursor.execute('''
+            SELECT 
+                si.product_name,
+                SUM(si.quantity) as total_quantity,
+                SUM(si.quantity * si.price) as total_revenue,
+                AVG(si.price) as avg_price
+            FROM sale_items si
+            JOIN sales s ON si.sale_id = s.id
+            WHERE s.date BETWEEN %s AND %s
+            GROUP BY si.product_name
+            ORDER BY total_revenue DESC
+        ''', (start_date, end_date))
+        report = cursor.fetchall()
+        cursor.close()
+        connection.close()
+        return report
