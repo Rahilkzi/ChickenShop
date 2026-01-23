@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              )
 from PyQt5.QtCore import QDate
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 
 
@@ -16,6 +17,8 @@ class MortalityTab(QWidget):
         
     def initUI(self):
         layout = QHBoxLayout()
+        self.setFont(QFont("Arial", 12))
+
         
         # Left side - form
         form_widget = QWidget()
@@ -23,7 +26,7 @@ class MortalityTab(QWidget):
         
         # Title
         title = QLabel("Add Mortality Record")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         form_layout.addWidget(title)
         
         # Mortality form
@@ -48,6 +51,13 @@ class MortalityTab(QWidget):
         self.date_input.setCalendarPopup(True)
         mortality_form.addRow("Date:", self.date_input)
         
+        form_font = QFont("Arial", 12)
+        self.count_input.setFont(form_font)
+        self.reason_input.setFont(form_font)
+        self.loss_input.setFont(form_font)
+        self.date_input.setFont(form_font)
+
+        
         form_layout.addLayout(mortality_form)
         
         # Submit button
@@ -63,7 +73,7 @@ class MortalityTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Mortality Records")
-        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_title.setFont(QFont("Arial", 15, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -73,7 +83,7 @@ class MortalityTab(QWidget):
         
         self.mortality_table = QTableWidget()
         self.mortality_table.setColumnCount(5)
-        self.mortality_table.setHorizontalHeaderLabels(["ID", "Date", "Count", "Reason", "Loss Amount"])
+        self.mortality_table.setHorizontalHeaderLabels(["Date", "Count", "Reason", "Loss Amount", "Delete"])
         self.mortality_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         list_layout.addWidget(self.mortality_table)
         
@@ -81,7 +91,9 @@ class MortalityTab(QWidget):
         layout.addWidget(list_widget, 2)
         
         self.setLayout(layout)
-        
+        self.mortality_table.setFont(QFont("Arial", 11))
+        self.mortality_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.mortality_table.verticalHeader().setDefaultSectionSize(32)
         self.refresh_mortality_records()
     
     def record_mortality(self):
@@ -117,11 +129,34 @@ class MortalityTab(QWidget):
                 row = self.mortality_table.rowCount()
                 self.mortality_table.insertRow(row)
                 
-                self.mortality_table.setItem(row, 0, QTableWidgetItem(str(record['id'])))
-                self.mortality_table.setItem(row, 1, QTableWidgetItem(str(record['date'])))
-                self.mortality_table.setItem(row, 2, QTableWidgetItem(str(record['count'])))
-                self.mortality_table.setItem(row, 3, QTableWidgetItem(record['reason']))
-                self.mortality_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(record['loss_amount'])))
+                self.mortality_table.setItem(row, 0, QTableWidgetItem(str(record['date'])))
+                self.mortality_table.setItem(row, 1, QTableWidgetItem(str(record['count'])))
+                self.mortality_table.setItem(row, 2, QTableWidgetItem(record['reason']))
+                self.mortality_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(record['loss_amount'])))
+                
+                delete_btn = QPushButton("Delete") 
+                delete_btn.clicked.connect(
+                    lambda _, rid=record["id"]: self.delete_mortality_record(rid)
+                )
+                self.mortality_table.setCellWidget(row, 4, delete_btn)
+                
+            self.mortality_table.sortItems(0, Qt.AscendingOrder)
                 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load mortality records: {str(e)}")
+            
+    def delete_mortality_record(self, record_id):
+        confirm = QMessageBox.question(
+            self,
+            "Confirm Deletion",
+            "Are you sure you want to delete this mortality record?",
+            QMessageBox.Yes | QMessageBox.No
+        )
+        
+        if confirm == QMessageBox.Yes:
+            try:
+                self.manager.delete_mortality_record(record_id)
+                QMessageBox.information(self, "Success", "Mortality record deleted successfully.")
+                self.refresh_mortality_records()
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Failed to delete mortality record: {str(e)}")

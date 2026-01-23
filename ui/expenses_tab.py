@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                            )
 from PyQt5.QtCore import QDate
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 
 
@@ -23,7 +24,7 @@ class ExpensesTab(QWidget):
         
         # Title
         title = QLabel("Add Expense")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         form_layout.addWidget(title)
         
         # Expense form
@@ -62,7 +63,7 @@ class ExpensesTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Expenses")
-        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_title.setFont(QFont("Arial", 15, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -72,7 +73,7 @@ class ExpensesTab(QWidget):
         
         self.expenses_table = QTableWidget()
         self.expenses_table.setColumnCount(5)
-        self.expenses_table.setHorizontalHeaderLabels(["ID", "Date", "Type", "Description", "Amount"])
+        self.expenses_table.setHorizontalHeaderLabels(["Date", "Type", "Description", "Amount", "Delete"])
         self.expenses_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         list_layout.addWidget(self.expenses_table)
         
@@ -80,6 +81,11 @@ class ExpensesTab(QWidget):
         layout.addWidget(list_widget, 2)
         
         self.setLayout(layout)
+              
+        self.setFont(QFont("Arial", 12))
+        self.expenses_table.setFont(QFont("Arial", 11))
+        self.expenses_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.expenses_table.verticalHeader().setDefaultSectionSize(32)
         
         self.refresh_expenses()
     
@@ -114,12 +120,36 @@ class ExpensesTab(QWidget):
             for expense in expenses:
                 row = self.expenses_table.rowCount()
                 self.expenses_table.insertRow(row)
+        
+                self.expenses_table.setItem(row, 0, QTableWidgetItem(str(expense['date'])))
+                self.expenses_table.setItem(row, 1, QTableWidgetItem(expense['type']))
+                self.expenses_table.setItem(row, 2, QTableWidgetItem(expense['description']))
+                self.expenses_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(expense['amount'])))
                 
-                self.expenses_table.setItem(row, 0, QTableWidgetItem(str(expense['id'])))
-                self.expenses_table.setItem(row, 1, QTableWidgetItem(str(expense['date'])))
-                self.expenses_table.setItem(row, 2, QTableWidgetItem(expense['type']))
-                self.expenses_table.setItem(row, 3, QTableWidgetItem(expense['description']))
-                self.expenses_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(expense['amount'])))
+                delete_btn = QPushButton("Delete")
+                delete_btn.clicked.connect(
+                    lambda _, eid=expense["id"]: self.delete_expense(eid)
+                )   
+                self.expenses_table.setCellWidget(row, 4, delete_btn)
+            
+            self.expenses_table.sortItems(0, Qt.AscendingOrder)
                 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load expenses: {str(e)}")
+            
+    def delete_expense(self, expense_id):
+        confirm = QMessageBox.question(
+            self,
+            "Confirm Deletion",
+            "Are you sure you want to delete this expense?",
+            QMessageBox.Yes | QMessageBox.No
+        )
+        
+        if confirm == QMessageBox.Yes:
+            try:
+                self.manager.delete_expense(expense_id)
+                QMessageBox.information(self, "Success", "Expense deleted successfully.")
+                self.refresh_expenses()
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Failed to delete expense: {str(e)}")
+                

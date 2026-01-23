@@ -12,6 +12,10 @@ class ChickenShopManagement:
         self.reports_dir = "reports"
         self.invoices_dir = "invoices"
         self.templates_dir = "templates"
+        self.db_host = "127.0.0.1"
+        self.db_user = "root"
+        self.db_password = ""      # or None
+        self.db_name = "chicken_shop"
         
         # Create directories if they don't exist
         for directory in [self.reports_dir, self.invoices_dir, self.templates_dir]:
@@ -154,15 +158,27 @@ class ChickenShopManagement:
             cur.close()
             conn.close()
 
-    
-    
-    # def add_credit_payment(self, customer_id, amount, payment_date):
-    #     customer = self.get_customer(customer_id)
-    #     if customer and customer['credit_balance'] >= amount:
-    #         self.update_customer_credit(customer_id, -amount)
-    #         self.add_expense("Credit Payment", f"Credit payment from {customer['name']}", -amount, payment_date)
-    #         return True
-    #     return False
+    def delete_customer(self, customer_id):
+        connection = self.db.get_connection()
+        cursor = connection.cursor()
+
+        # Safety check: customer has sales?
+        cursor.execute(
+            "SELECT COUNT(*) FROM sales WHERE customer_id = %s",
+            (customer_id,)
+        )
+        if cursor.fetchone()[0] > 0:
+            return False, "Customer has sales records and cannot be deleted."
+
+        cursor.execute(
+            "DELETE FROM customers WHERE id = %s",
+            (customer_id,)
+        )
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return True, None
+
     
     
     def add_credit_payment(self, customer_id, amount, payment_date):
@@ -275,6 +291,19 @@ class ChickenShopManagement:
             connection.autocommit = True
             cursor.close()
             connection.close()
+            
+    def delete_sale(self, sale_id):
+        connection = self.db.get_connection()
+        cursor = connection.cursor()
+        cursor.execute(
+            "DELETE FROM sales WHERE id = %s",
+            (sale_id,)
+        )
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return True, None
+
 
     def get_sales(self, limit=10):
         connection = self.db.get_connection()
@@ -368,6 +397,18 @@ class ChickenShopManagement:
         cursor.close()
         connection.close()
         return employee_id
+
+    def delete_employee(self, employee_id):
+        connection = self.db.get_connection()
+        cursor = connection.cursor()
+        cursor.execute(
+            "DELETE FROM employees WHERE id = %s",
+            (employee_id,)
+        )
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return True, None
     
     def get_employees(self):
         connection = self.db.get_connection()
@@ -395,6 +436,18 @@ class ChickenShopManagement:
         self.add_expense("Feed Purchase", f"Feed purchase from {supplier}", total_amount, purchase_date)
         
         return purchase_id
+    
+    def delete_feed_purchase(self, purchase_id):
+        connection = self.db.get_connection()
+        cursor = connection.cursor()
+        cursor.execute(
+            "DELETE FROM feed_purchases WHERE id = %s",
+            (purchase_id,)
+        )
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return True, None
     
     def get_feed_purchases(self):
         connection = self.db.get_connection()
@@ -424,6 +477,18 @@ class ChickenShopManagement:
             
         return record_id
     
+    def delete_mortality_record(self, record_id):
+        connection = self.db.get_connection()
+        cursor = connection.cursor()
+        cursor.execute(
+            "DELETE FROM mortality_records WHERE id = %s",
+            (record_id,)
+        )
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return True, None
+    
     def get_mortality_records(self):
         connection = self.db.get_connection()
         cursor = connection.cursor(dictionary=True)
@@ -434,18 +499,40 @@ class ChickenShopManagement:
         return records
     
     # Miscellaneous Expenses
-    def add_expense(self, expense_type, description, amount, expense_date):
+    def add_expense(self, feed_id, expense_type, description, amount, expense_date):
         connection = self.db.get_connection()
         cursor = connection.cursor()
         cursor.execute(
-            "INSERT INTO expenses (date, type, description, amount) VALUES (%s, %s, %s, %s)",
-            (expense_date, expense_type, description, amount)
+            "INSERT INTO expenses (feed_id, date, type, description, amount) VALUES (%s, %s, %s, %s, %s)",
+            (feed_id, expense_date, expense_type, description, amount)
         )
         connection.commit()
         expense_id = cursor.lastrowid
         cursor.close()
         connection.close()
         return expense_id
+
+
+    def delete_expense(self, expense_id):
+        connection = self.db.get_connection()
+        cursor = connection.cursor()
+
+        # Safety check: customer has sales?
+        # cursor.execute(
+        #     "SELECT COUNT(*) FROM sales WHERE customer_id = %s",
+        #     (customer_id,)
+        # )
+        # if cursor.fetchone()[0] > 0:
+        #     return False, "Customer has sales records and cannot be deleted."
+
+        cursor.execute(
+            "DELETE FROM expenses WHERE id = %s",
+            (expense_id,)
+        )
+        connection.commit()
+        cursor.close()
+        connection.close()
+        return True, None
     
     def get_expenses(self):
         connection = self.db.get_connection()

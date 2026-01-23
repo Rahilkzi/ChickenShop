@@ -3,6 +3,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout,
                              QMessageBox, QGroupBox,
                              QGridLayout)
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 class DashboardTab(QWidget):
     def __init__(self, manager):
@@ -12,20 +13,22 @@ class DashboardTab(QWidget):
         
     def initUI(self):
         layout = QVBoxLayout()
-        
+
         # Title
         title = QLabel("Dashboard Summary")
-        title.setFont(QFont("Arial", 16, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         layout.addWidget(title)
-        
+
         # Refresh button
         refresh_btn = QPushButton("Refresh Dashboard")
+        refresh_btn.setFont(QFont("Arial", 12))
         refresh_btn.clicked.connect(self.refresh_data)
         layout.addWidget(refresh_btn)
-        
+
         # Dashboard cards
         grid = QGridLayout()
-        
+        grid.setSpacing(15)
+
         self.cards = {}
         card_data = [
             ("Today's Sales", "today_sales", 0, 0),
@@ -38,20 +41,29 @@ class DashboardTab(QWidget):
             ("Month's Expenses", "month_expenses", 2, 1),
             ("Month's Profit", "month_profit", 2, 2),
         ]
-        
+
         for label, key, row, col in card_data:
             card = QGroupBox(label)
+            card.setFont(QFont("Arial", 12, QFont.Bold))
+
             card_layout = QVBoxLayout()
+
             value_label = QLabel("0")
-            value_label.setFont(QFont("Arial", 20, QFont.Bold))
+            value_label.setFont(QFont("Arial", 22, QFont.Bold))
+            value_label.setAlignment(Qt.AlignCenter)
+
             card_layout.addWidget(value_label)
             card.setLayout(card_layout)
+
             grid.addWidget(card, row, col)
             self.cards[key] = value_label
-        
+
         layout.addLayout(grid)
         self.setLayout(layout)
-        
+
+        # Global font for tab
+        self.setFont(QFont("Arial", 12))
+
         # Initial data load
         self.refresh_data()
     

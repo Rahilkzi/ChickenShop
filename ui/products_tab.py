@@ -4,6 +4,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              QFormLayout, QHeaderView, 
                            )
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 from ui.product_EditDialog import ProductEditDialog
 
@@ -23,7 +24,7 @@ class ProductsTab(QWidget):
         
         # Title
         title = QLabel("Add New Product")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         form_layout.addWidget(title)
         
         # Product form
@@ -46,6 +47,13 @@ class ProductsTab(QWidget):
         self.category_input.addItems(["Chicken", "Eggs", "Feed", "Other"])
         product_form.addRow("Category:", self.category_input)
         
+        form_font = QFont("Arial", 12)
+        self.name_input.setFont(form_font)
+        self.price_input.setFont(form_font)
+        self.unit_input.setFont(form_font)
+        self.category_input.setFont(form_font)
+
+        
         form_layout.addLayout(product_form)
         
         # Submit button
@@ -61,7 +69,7 @@ class ProductsTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Products")
-        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_title.setFont(QFont("Arial", 15, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -79,6 +87,13 @@ class ProductsTab(QWidget):
         layout.addWidget(list_widget, 2)
         
         self.setLayout(layout)
+        
+             
+        self.setFont(QFont("Arial", 12))
+        self.products_table.setFont(QFont("Arial", 11))
+        self.products_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.products_table.verticalHeader().setDefaultSectionSize(32)
+        
         
         self.refresh_products()
     
@@ -127,15 +142,19 @@ class ProductsTab(QWidget):
                 btn_layout.setContentsMargins(0, 0, 0, 0)
                 
                 edit_btn = QPushButton("Edit")
+                edit_btn.setFont(QFont("Arial", 11))
                 edit_btn.clicked.connect(lambda checked, pid=product['id']: self.edit_product(pid))
                 btn_layout.addWidget(edit_btn)
                 
                 delete_btn = QPushButton("Delete")
+                delete_btn.setFont(QFont("Arial", 11))
                 delete_btn.clicked.connect(lambda checked, pid=product['id']: self.delete_product(pid))
                 btn_layout.addWidget(delete_btn)
                 
                 btn_widget.setLayout(btn_layout)
                 self.products_table.setCellWidget(row, 5, btn_widget)
+            
+            self.products_table.sortItems(0, Qt.AscendingOrder)
                 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load products: {str(e)}")

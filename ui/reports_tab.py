@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              )
 from PyQt5.QtCore import QDate
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 from datetime import datetime
 
@@ -17,10 +18,12 @@ class ReportsTab(QWidget):
         
     def initUI(self):
         layout = QVBoxLayout()
+        self.setFont(QFont("Arial", 12))
+
         
         # Title
         title = QLabel("Reports")
-        title.setFont(QFont("Arial", 16, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         layout.addWidget(title)
         
         # Report type selection
@@ -57,6 +60,14 @@ class ReportsTab(QWidget):
         generate_btn.clicked.connect(self.generate_report)
         report_layout.addWidget(generate_btn)
         
+        form_font = QFont("Arial", 12)
+
+        self.report_type.setFont(form_font)
+        self.date_input.setFont(form_font)
+        self.month_input.setFont(form_font)
+        self.year_input.setFont(form_font)
+            
+        
         layout.addLayout(report_layout)
         
         # Connect signal
@@ -68,6 +79,11 @@ class ReportsTab(QWidget):
         layout.addWidget(self.report_table)
         
         self.setLayout(layout)
+        
+        self.report_table.setFont(QFont("Arial", 11))
+        self.report_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.report_table.verticalHeader().setDefaultSectionSize(32)
+
         
         # Set initial report type
         self.on_report_type_changed()

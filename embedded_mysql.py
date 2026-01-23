@@ -15,11 +15,21 @@ def _app_base_dir() -> str:
     return os.path.dirname(os.path.abspath(__file__))
 
 
+import socket
+import time
+
+def _wait_for_mysql(host="127.0.0.1", port=3306, timeout=10):
+    start = time.time()
+    while time.time() - start < timeout:
+        try:
+            with socket.create_connection((host, port), timeout=1):
+                return True
+        except OSError:
+            time.sleep(0.2)
+    return False
+
+
 def start_mysql() -> None:
-    """
-    Start bundled MySQL/MariaDB server if not already running.
-    Logs everything to mysql_start.log in the app folder.
-    """
     global _mysql_proc
     if _mysql_proc is not None:
         return
@@ -33,15 +43,9 @@ def start_mysql() -> None:
     log_path = os.path.join(base_dir, "mysql_start.log")
     with open(log_path, "a", encoding="utf-8") as log:
         log.write("\n=== Starting MySQL ===\n")
-        log.write(f"base_dir   = {base_dir}\n")
-        log.write(f"mysql_dir  = {mysql_dir}\n")
-        log.write(f"bin_path   = {bin_path}\n")
-        log.write(f"my_ini     = {my_ini}\n")
-        log.write(f"data_dir   = {data_dir}\n")
 
         if not os.path.exists(bin_path):
             log.write("ERROR: mysqld.exe not found\n")
-            log.flush()
             raise RuntimeError(f"mysqld.exe not found at: {bin_path}")
 
         _mysql_proc = subprocess.Popen(
@@ -57,8 +61,9 @@ def start_mysql() -> None:
         log.write(f"mysqld PID = {_mysql_proc.pid}\n")
         log.flush()
 
-    # simple wait; for production you’d poll the port
-    time.sleep(5)
+    # wait ONLY until MySQL is actually ready
+    if not _wait_for_mysql():
+        raise RuntimeError("MySQL failed to start within timeout")
 
 
 def stop_mysql() -> None:

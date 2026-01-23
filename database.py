@@ -114,7 +114,8 @@ class MySQLDatabase:
                 """,
                 """
                 CREATE TABLE IF NOT EXISTS expenses (
-                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    id INT AUTO_INCREMENT PRIMARY KEY,4
+                    feed_id INT,
                     date DATE,
                     type VARCHAR(100),
                     description TEXT,

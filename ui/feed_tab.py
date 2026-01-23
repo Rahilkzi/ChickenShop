@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout,
                              )
 from PyQt5.QtCore import (QDate, Qt)
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 class FeedTab(QWidget):
     def __init__(self, manager):
@@ -21,12 +22,11 @@ class FeedTab(QWidget):
         
         # Title
         title = QLabel("Add Feed Purchase")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         form_layout.addWidget(title)
         
         # Feed form
         feed_form = QFormLayout()
-        
         self.supplier_input = QComboBox()
         self.supplier_input.setEditable(False)
         self.default_supplier = "Shetye"
@@ -59,6 +59,13 @@ class FeedTab(QWidget):
         self.date_input.setCalendarPopup(True)
         feed_form.addRow("Date:", self.date_input)
         
+        form_font = QFont("Arial", 12)
+        self.supplier_input.setFont(form_font)
+        self.quantity_input.setFont(form_font)
+        self.price_input.setFont(form_font)
+        self.date_input.setFont(form_font)
+        self.total_label.setFont(QFont("Arial", 12, QFont.Bold))
+        
         form_layout.addLayout(feed_form)
         
         # Connect signals
@@ -78,7 +85,7 @@ class FeedTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Feed Purchases")
-        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_title.setFont(QFont("Arial", 15, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -87,8 +94,8 @@ class FeedTab(QWidget):
         list_layout.addWidget(refresh_btn)
         
         self.feed_table = QTableWidget()
-        self.feed_table.setColumnCount(5)
-        self.feed_table.setHorizontalHeaderLabels(["Date", "Supplier", "Quantity", "Price/kg", "Total"])
+        self.feed_table.setColumnCount(6)
+        self.feed_table.setHorizontalHeaderLabels(["Date", "Supplier", "Quantity", "Price/kg", "Total", "Delete"])
         self.feed_table.setSortingEnabled(True)
         self.feed_table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.feed_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
@@ -111,10 +118,10 @@ class FeedTab(QWidget):
         footer_layout.setContentsMargins(12, 6, 12, 6)
 
         footer_label = QLabel("SUB TOTAL")
-        footer_label.setFont(QFont("Arial", 10, QFont.Bold))
+        footer_label.setFont(QFont("Arial", 12, QFont.Bold))
 
         self.subtotal_value = QLabel("₹0.00")
-        self.subtotal_value.setFont(QFont("Arial", 10, QFont.Bold))
+        self.subtotal_value.setFont(QFont("Arial", 12, QFont.Bold))
         self.subtotal_value.setAlignment(Qt.AlignRight)
 
         footer_layout.addWidget(footer_label)
@@ -131,6 +138,12 @@ class FeedTab(QWidget):
         list_layout.addWidget(table_container)
         
         self.setLayout(layout)
+        
+        self.setFont(QFont("Arial", 12))
+        self.feed_table.setFont(QFont("Arial", 11))
+        self.feed_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.feed_table.verticalHeader().setDefaultSectionSize(32)
+        
         
         self.refresh_feed_purchases()
     
@@ -218,6 +231,13 @@ class FeedTab(QWidget):
                     row, 4,
                     self.make_numeric_item(f"₹{purchase['total_amount']:.2f}", purchase['total_amount'])
                 )
+                
+                delete_btn = QPushButton("Delete")
+                delete_btn.clicked.connect(
+                    lambda _, pid=purchase["id"]: self.delete_feed_purchase(pid)
+                )
+                self.feed_table.setCellWidget(row, 5, delete_btn)
+                
 
 
             self.feed_table.setSortingEnabled(True)
@@ -226,3 +246,21 @@ class FeedTab(QWidget):
 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load feed purchases: {str(e)}")
+            
+    def delete_feed_purchase(self, purchase_id):
+        reply = QMessageBox.warning(
+            self,
+            "Delete Feed Purchase",
+            "Are you sure you want to delete this feed purchase?\n\nThis action cannot be undone.",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No
+        )
+        
+        if reply == QMessageBox.Yes:
+            try:
+                self.manager.delete_feed_purchase(purchase_id)
+                QMessageBox.information(self, "Success", "Feed purchase deleted successfully.")
+                self.refresh_feed_purchases()
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Failed to delete feed purchase: {str(e)}")    
+            

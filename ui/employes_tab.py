@@ -4,6 +4,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              QDoubleSpinBox, QMessageBox,
                              QFormLayout, QHeaderView)
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import Qt
 
 
 class EmployeesTab(QWidget):
@@ -21,7 +22,7 @@ class EmployeesTab(QWidget):
         
         # Title
         title = QLabel("Add New Employee")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         form_layout.addWidget(title)
         
         # Employee form
@@ -61,7 +62,7 @@ class EmployeesTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Employees")
-        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_title.setFont(QFont("Arial", 15, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -71,7 +72,7 @@ class EmployeesTab(QWidget):
         
         self.employees_table = QTableWidget()
         self.employees_table.setColumnCount(5)
-        self.employees_table.setHorizontalHeaderLabels(["ID", "Name", "Phone", "Position", "Salary"])
+        self.employees_table.setHorizontalHeaderLabels(["Name", "Phone", "Position", "Salary", "Delete"])
         self.employees_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         list_layout.addWidget(self.employees_table)
         
@@ -79,6 +80,13 @@ class EmployeesTab(QWidget):
         layout.addWidget(list_widget, 2)
         
         self.setLayout(layout)
+        
+        self.setFont(QFont("Arial", 12))
+        self.employees_table.setFont(QFont("Arial", 11))
+        self.employees_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.employees_table.verticalHeader().setDefaultSectionSize(32)
+
+
         
         self.refresh_employees()
     
@@ -118,11 +126,34 @@ class EmployeesTab(QWidget):
                 row = self.employees_table.rowCount()
                 self.employees_table.insertRow(row)
                 
-                self.employees_table.setItem(row, 0, QTableWidgetItem(str(employee['id'])))
-                self.employees_table.setItem(row, 1, QTableWidgetItem(employee['name']))
-                self.employees_table.setItem(row, 2, QTableWidgetItem(employee['phone']))
-                self.employees_table.setItem(row, 3, QTableWidgetItem(employee['position']))
-                self.employees_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(employee['salary'])))
+                
+                self.employees_table.setItem(row, 0, QTableWidgetItem(employee['name']))
+                self.employees_table.setItem(row, 1, QTableWidgetItem(employee['phone']))
+                self.employees_table.setItem(row, 2, QTableWidgetItem(employee['position']))
+                self.employees_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(employee['salary'])))
+                
+                delete_btn = QPushButton("Delete")
+                delete_btn.clicked.connect(lambda checked, eid=employee['id']: self.delete_employee(eid))
+                self.employees_table.setCellWidget(row, 4, delete_btn)
+            self.employees_table.sortItems(0, Qt.AscendingOrder)
                 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load employees: {str(e)}")
+            
+    def delete_employee(self, employee_id):
+        confirm = QMessageBox.question(
+            self,
+            "Confirm Delete",
+            "Are you sure you want to delete this employee?",
+            QMessageBox.Yes | QMessageBox.No
+        )
+        
+        if confirm == QMessageBox.Yes:
+            try:
+                self.manager.delete_employee(employee_id)
+                QMessageBox.information(self, "Success", "Employee deleted successfully.")
+                self.refresh_employees()
+            except Exception as e:
+                QMessageBox.critical(self, "Error", f"Failed to delete employee: {str(e)}")
+                
+            

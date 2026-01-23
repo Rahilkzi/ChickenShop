@@ -1,26 +1,51 @@
 import sys
+from PyQt5.QtWidgets import QApplication, QMessageBox
 from embedded_mysql import start_mysql, stop_mysql
+from manager import ChickenShopManagement
 from ui.main_window import MainWindow
-import time
-from PyQt5.QtWidgets import (QApplication)
+from ui.splash import SplashScreen
 
 
 def main():
-    # 1) Start bundled server
-    start_mysql()
-    time.sleep(5)
-
-
-    # 2) Start your Qt app
     app = QApplication(sys.argv)
-    window = MainWindow()
+
+    # 1. Show splash immediately
+    splash = SplashScreen()
+    splash.show()
+    app.processEvents()   # force paint
+
+    try:
+        # 2. Start embedded MySQL (blocking)
+        splash.set_status("Starting database server…")
+        app.processEvents()
+        start_mysql()
+
+        # 3. Connect to database
+        splash.set_status("Connecting to database…")
+        app.processEvents()
+        manager = ChickenShopManagement()
+
+        # 4. Create main window WITH manager
+        splash.set_status("Loading application…")
+        app.processEvents()
+        window = MainWindow(manager)
+
+    except Exception as e:
+        QMessageBox.critical(
+            None,
+            "Startup Error",
+            f"Failed to start application:\n\n{e}"
+        )
+        sys.exit(1)
+
+    # 5. Close splash, show main UI
+    splash.close()
     window.show()
 
     exit_code = app.exec_()
-
-    # 3) On exit, stop mysql
     stop_mysql()
     sys.exit(exit_code)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

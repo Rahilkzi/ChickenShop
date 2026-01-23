@@ -6,6 +6,7 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              )
 
 from PyQt5.QtGui import QFont
+from PyQt5.QtCore import (QDate, Qt)
 
 from ui.credit_PaymentDialog import CreditPaymentDialog
 
@@ -25,7 +26,7 @@ class CustomersTab(QWidget):
         
         # Title
         title = QLabel("Add New Customer")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         form_layout.addWidget(title)
         
         # Customer form
@@ -59,7 +60,7 @@ class CustomersTab(QWidget):
         list_widget = QWidget()
         list_layout = QVBoxLayout()        
         list_title = QLabel("Customers")
-        list_title.setFont(QFont("Arial", 14, QFont.Bold))
+        list_title.setFont(QFont("Arial", 15, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -70,7 +71,8 @@ class CustomersTab(QWidget):
         # Customer table
         self.customers_table = QTableWidget()
         self.customers_table.setColumnCount(6)
-        self.customers_table.setHorizontalHeaderLabels(["ID", "Name", "Phone", "Type", "Credit Balance", "Actions"])
+        self.customers_table.setHorizontalHeaderLabels(["Name", "Phone", "Type", "Credit", "Actions", "Delete"])
+        self.customers_table.setSortingEnabled(True)
         self.customers_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         list_layout.addWidget(self.customers_table)
         
@@ -80,6 +82,15 @@ class CustomersTab(QWidget):
         self.setLayout(layout)
         
         self.refresh_customers()
+        
+        # at end of initUI()
+        self.setFont(QFont("Arial", 12))
+        self.customers_table.setFont(QFont("Arial", 11))
+
+        # improve table readability
+        self.customers_table.verticalHeader().setDefaultSectionSize(32)
+        self.customers_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+
     
     def add_customer(self):
         name = self.name_input.text()
@@ -114,20 +125,47 @@ class CustomersTab(QWidget):
                 row = self.customers_table.rowCount()
                 self.customers_table.insertRow(row)
                 
-                self.customers_table.setItem(row, 0, QTableWidgetItem(str(customer['id'])))
-                self.customers_table.setItem(row, 1, QTableWidgetItem(customer['name']))
-                self.customers_table.setItem(row, 2, QTableWidgetItem(customer['phone']))
-                self.customers_table.setItem(row, 3, QTableWidgetItem(customer['type']))
-                self.customers_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(customer['credit_balance'])))
+                self.customers_table.setItem(row, 0, QTableWidgetItem(customer['name']))
+                self.customers_table.setItem(row, 1, QTableWidgetItem(customer['phone']))
+                self.customers_table.setItem(row, 2, QTableWidgetItem(customer['type']))
+                self.customers_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(customer['credit_balance'])))
                 
                 # Add payment button
                 payment_btn = QPushButton("Receive Payment")
                 payment_btn.clicked.connect(lambda checked, cid=customer['id']: self.receive_payment(cid))
-                self.customers_table.setCellWidget(row, 5, payment_btn)
+                self.customers_table.setCellWidget(row, 4, payment_btn)
                 
+                delete_btn = QPushButton("Delete")
+                delete_btn.clicked.connect(
+                    lambda _, cid=customer["id"]: self.delete_customer(cid)
+                )
+                self.customers_table.setCellWidget(row, 5, delete_btn)
+                self.customers_table.sortItems(0, Qt.AscendingOrder)
+                            
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load customers: {str(e)}")
-    
+            
+    def delete_customer(self, customer_id):
+        reply = QMessageBox.warning(
+            self,
+            "Delete Customer",
+            "Are you sure you want to delete this customer?\n\n"
+            "This action cannot be undone.",
+            QMessageBox.Yes | QMessageBox.No
+        )
+
+        if reply != QMessageBox.Yes:
+            return
+
+        success, error = self.manager.delete_customer(customer_id)
+
+        if success:
+            QMessageBox.information(self, "Deleted", "Customer deleted successfully.")
+            self.refresh_customers()
+        else:
+            QMessageBox.critical(self, "Cannot Delete", error)
+
+        
     def receive_payment(self, customer_id):
         dialog = CreditPaymentDialog(self.manager, customer_id, self)
         if dialog.exec_():
