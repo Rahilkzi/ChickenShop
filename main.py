@@ -5,6 +5,17 @@ from manager import ChickenShopManagement
 from ui.main_window import MainWindow
 from ui.splash import SplashScreen
 
+import logging
+
+logging.basicConfig(
+    level=logging.WARNING,
+    format="%(levelname)s:%(name)s:%(message)s"
+)
+
+logging.getLogger("mysql").setLevel(logging.WARNING)
+logging.getLogger("mysql.connector").setLevel(logging.WARNING)
+
+
 
 def main():
     app = QApplication(sys.argv)
