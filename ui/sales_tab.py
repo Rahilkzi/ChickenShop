@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout,
                             )
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
+from ui.utils import centered_item
 
 class SalesTab(QWidget):
     def __init__(self, manager):
@@ -14,7 +15,7 @@ class SalesTab(QWidget):
         
     def initUI(self):
         layout = QHBoxLayout()
-        self.setFont(QFont("Arial", 12))
+        self.setFont(QFont("Arial", 15))
 
         
         # Left side - form
@@ -23,7 +24,7 @@ class SalesTab(QWidget):
         
         # Title
         title = QLabel("Add New Sale")
-        title.setFont(QFont("Arial", 15, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         form_layout.addWidget(title)
         
         # Refresh customers button
@@ -44,10 +45,21 @@ class SalesTab(QWidget):
         self.items_table = QTableWidget()
         self.items_table.setColumnCount(4)
         self.items_table.setHorizontalHeaderLabels(["Product", "Quantity", "Unit Price", "Total"])
-        self.items_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        # self.items_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        header = self.items_table.horizontalHeader()
+
+
+        header.setSectionResizeMode(0, QHeaderView.Stretch)          # Product
+        header.setSectionResizeMode(1, QHeaderView.ResizeToContents) # Quantity
+        header.setSectionResizeMode(2, QHeaderView.ResizeToContents) # Unit Price
+        header.setSectionResizeMode(3, QHeaderView.ResizeToContents) # Total
+
         
-        self.items_table.setFont(QFont("Arial", 11))
-        self.items_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+                
+        self.items_table.setWordWrap(False)
+        self.items_table.setTextElideMode(Qt.ElideRight)
+        self.items_table.setFont(QFont("Arial", 14))
+        self.items_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.items_table.verticalHeader().setDefaultSectionSize(32)
 
         form_layout.addWidget(self.items_table)
@@ -91,22 +103,22 @@ class SalesTab(QWidget):
         
         form_widget.setLayout(form_layout)
         
-        form_font = QFont("Arial", 12)
+        form_font = QFont("Arial", 15)
 
         self.customer_combo.setFont(form_font)
         self.payment_method.setFont(form_font)
         self.paid_amount.setFont(form_font)
-        self.due_amount_label.setFont(QFont("Arial", 12, QFont.Bold))
-        self.total_label.setFont(QFont("Arial", 12, QFont.Bold))
+        self.due_amount_label.setFont(QFont("Arial", 15, QFont.Bold))
+        self.total_label.setFont(QFont("Arial", 15, QFont.Bold))
 
-        layout.addWidget(form_widget, 1)
+        layout.addWidget(form_widget, 2)
         
         # Right side - recent sales
         sales_widget = QWidget()
         sales_layout = QVBoxLayout()
         
         sales_title = QLabel("Recent Sales")
-        sales_title.setFont(QFont("Arial", 15, QFont.Bold))
+        sales_title.setFont(QFont("Arial", 18, QFont.Bold))
         sales_layout.addWidget(sales_title)
         
         # Refresh sales button
@@ -119,14 +131,14 @@ class SalesTab(QWidget):
         self.sales_table.setHorizontalHeaderLabels(["Date", "Customer", "Amount", "Paid", "Due", "Delete"])
         self.sales_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         
-        self.sales_table.setFont(QFont("Arial", 11))
-        self.sales_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.sales_table.setFont(QFont("Arial", 14))
+        self.sales_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.sales_table.verticalHeader().setDefaultSectionSize(32)
 
         sales_layout.addWidget(self.sales_table)
         
         sales_widget.setLayout(sales_layout)
-        layout.addWidget(sales_widget, 1)
+        layout.addWidget(sales_widget, 3)
         
         self.setLayout(layout)
         
@@ -169,10 +181,10 @@ class SalesTab(QWidget):
         self.items_table.setCellWidget(row, 2, price_input)
         self.items_table.setCellWidget(row, 3, total_label)
         
-        product_combo.setFont(QFont("Arial", 11))
-        quantity_input.setFont(QFont("Arial", 11))
-        price_input.setFont(QFont("Arial", 11))
-        total_label.setFont(QFont("Arial", 11))
+        product_combo.setFont(QFont("Arial", 14))
+        quantity_input.setFont(QFont("Arial", 14))
+        price_input.setFont(QFont("Arial", 14))
+        total_label.setFont(QFont("Arial", 14))
 
         
         # Set the price based on the selected product
@@ -319,11 +331,11 @@ class SalesTab(QWidget):
             
             customer_name = sale['customer_name'] if sale['customer_name'] else "Walk-in"
             
-            self.sales_table.setItem(row, 0, QTableWidgetItem(sale['date'].strftime('%Y-%m-%d')))
-            self.sales_table.setItem(row, 1, QTableWidgetItem(customer_name))
-            self.sales_table.setItem(row, 2, QTableWidgetItem("₹{:.2f}".format(sale['total_amount'])))
-            self.sales_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(sale['paid_amount'])))
-            self.sales_table.setItem(row, 4, QTableWidgetItem("₹{:.2f}".format(sale['due_amount'])))
+            self.sales_table.setItem(row, 0, centered_item(sale['date'].strftime('%Y-%m-%d')))
+            self.sales_table.setItem(row, 1, centered_item(customer_name))
+            self.sales_table.setItem(row, 2, centered_item("₹{:.2f}".format(sale['total_amount'])))
+            self.sales_table.setItem(row, 3, centered_item("₹{:.2f}".format(sale['paid_amount'])))
+            self.sales_table.setItem(row, 4, centered_item("₹{:.2f}".format(sale['due_amount'])))
             
             delete_btn = QPushButton("Delete")
             delete_btn.clicked.connect(

@@ -6,8 +6,9 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              )
 
 from PyQt5.QtGui import QFont
-from PyQt5.QtCore import (QDate, Qt)
+from PyQt5.QtCore import Qt
 
+from ui.utils import centered_item
 from ui.credit_PaymentDialog import CreditPaymentDialog
 
 
@@ -26,7 +27,7 @@ class CustomersTab(QWidget):
         
         # Title
         title = QLabel("Add New Customer")
-        title.setFont(QFont("Arial", 15, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         form_layout.addWidget(title)
         
         # Customer form
@@ -60,7 +61,7 @@ class CustomersTab(QWidget):
         list_widget = QWidget()
         list_layout = QVBoxLayout()        
         list_title = QLabel("Customers")
-        list_title.setFont(QFont("Arial", 15, QFont.Bold))
+        list_title.setFont(QFont("Arial", 18, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -84,12 +85,12 @@ class CustomersTab(QWidget):
         self.refresh_customers()
         
         # at end of initUI()
-        self.setFont(QFont("Arial", 12))
-        self.customers_table.setFont(QFont("Arial", 11))
+        self.setFont(QFont("Arial", 15))
+        self.customers_table.setFont(QFont("Arial", 14))
 
         # improve table readability
         self.customers_table.verticalHeader().setDefaultSectionSize(32)
-        self.customers_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.customers_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
 
     
     def add_customer(self):
@@ -125,10 +126,10 @@ class CustomersTab(QWidget):
                 row = self.customers_table.rowCount()
                 self.customers_table.insertRow(row)
                 
-                self.customers_table.setItem(row, 0, QTableWidgetItem(customer['name']))
-                self.customers_table.setItem(row, 1, QTableWidgetItem(customer['phone']))
-                self.customers_table.setItem(row, 2, QTableWidgetItem(customer['type']))
-                self.customers_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(customer['credit_balance'])))
+                self.customers_table.setItem(row, 0, centered_item(customer['name']))
+                self.customers_table.setItem(row, 1, centered_item(customer['phone']))
+                self.customers_table.setItem(row, 2, centered_item(customer['type']))
+                self.customers_table.setItem(row, 3, centered_item("₹{:.2f}".format(customer['credit_balance'])))
                 
                 # Add payment button
                 payment_btn = QPushButton("Receive Payment")

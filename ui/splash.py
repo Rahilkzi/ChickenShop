@@ -7,17 +7,17 @@ class SplashScreen(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
-        self.setFixedSize(420, 180)
+        self.setFixedSize(450, 210)
 
         layout = QVBoxLayout(self)
         layout.setAlignment(Qt.AlignCenter)
 
         title = QLabel("Chicken Shop Management System")
-        title.setFont(QFont("Arial", 14, QFont.Bold))
+        title.setFont(QFont("Arial", 15, QFont.Bold))
         title.setAlignment(Qt.AlignCenter)
 
         self.status = QLabel("Starting database…")
-        self.status.setFont(QFont("Arial", 11))
+        self.status.setFont(QFont("Arial", 14))
         self.status.setAlignment(Qt.AlignCenter)
 
         layout.addWidget(title)

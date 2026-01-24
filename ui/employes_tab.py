@@ -6,6 +6,8 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
 
+from ui.utils import centered_item
+
 
 class EmployeesTab(QWidget):
     def __init__(self, manager):
@@ -22,7 +24,7 @@ class EmployeesTab(QWidget):
         
         # Title
         title = QLabel("Add New Employee")
-        title.setFont(QFont("Arial", 15, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         form_layout.addWidget(title)
         
         # Employee form
@@ -62,7 +64,7 @@ class EmployeesTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Employees")
-        list_title.setFont(QFont("Arial", 15, QFont.Bold))
+        list_title.setFont(QFont("Arial", 18, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -81,9 +83,9 @@ class EmployeesTab(QWidget):
         
         self.setLayout(layout)
         
-        self.setFont(QFont("Arial", 12))
-        self.employees_table.setFont(QFont("Arial", 11))
-        self.employees_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.setFont(QFont("Arial", 15))
+        self.employees_table.setFont(QFont("Arial", 14))
+        self.employees_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.employees_table.verticalHeader().setDefaultSectionSize(32)
 
 
@@ -127,10 +129,10 @@ class EmployeesTab(QWidget):
                 self.employees_table.insertRow(row)
                 
                 
-                self.employees_table.setItem(row, 0, QTableWidgetItem(employee['name']))
-                self.employees_table.setItem(row, 1, QTableWidgetItem(employee['phone']))
-                self.employees_table.setItem(row, 2, QTableWidgetItem(employee['position']))
-                self.employees_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(employee['salary'])))
+                self.employees_table.setItem(row, 0, centered_item(employee['name']))
+                self.employees_table.setItem(row, 1, centered_item(employee['phone']))
+                self.employees_table.setItem(row, 2, centered_item(employee['position']))
+                self.employees_table.setItem(row, 3, centered_item("₹{:.2f}".format(employee['salary'])))
                 
                 delete_btn = QPushButton("Delete")
                 delete_btn.clicked.connect(lambda checked, eid=employee['id']: self.delete_employee(eid))

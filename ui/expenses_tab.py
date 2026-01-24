@@ -7,6 +7,7 @@ from PyQt5.QtCore import QDate
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
 
+from ui.utils import (centered_item, aligned_item)
 
 
 class ExpensesTab(QWidget):
@@ -24,7 +25,7 @@ class ExpensesTab(QWidget):
         
         # Title
         title = QLabel("Add Expense")
-        title.setFont(QFont("Arial", 15, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         form_layout.addWidget(title)
         
         # Expense form
@@ -63,7 +64,7 @@ class ExpensesTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Expenses")
-        list_title.setFont(QFont("Arial", 15, QFont.Bold))
+        list_title.setFont(QFont("Arial", 18, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -81,10 +82,10 @@ class ExpensesTab(QWidget):
         layout.addWidget(list_widget, 2)
         
         self.setLayout(layout)
-              
-        self.setFont(QFont("Arial", 12))
-        self.expenses_table.setFont(QFont("Arial", 11))
-        self.expenses_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+
+        self.setFont(QFont("Arial", 15))
+        self.expenses_table.setFont(QFont("Arial", 14))
+        self.expenses_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.expenses_table.verticalHeader().setDefaultSectionSize(32)
         
         self.refresh_expenses()
@@ -123,10 +124,10 @@ class ExpensesTab(QWidget):
                 row = self.expenses_table.rowCount()
                 self.expenses_table.insertRow(row)
         
-                self.expenses_table.setItem(row, 0, QTableWidgetItem(str(expense['date'])))
-                self.expenses_table.setItem(row, 1, QTableWidgetItem(expense['type']))
-                self.expenses_table.setItem(row, 2, QTableWidgetItem(expense['description']))
-                self.expenses_table.setItem(row, 3, QTableWidgetItem("₹{:.2f}".format(expense['amount'])))
+                self.expenses_table.setItem(row, 0, centered_item(str(expense['date'])))
+                self.expenses_table.setItem(row, 1, centered_item(expense['type']))
+                self.expenses_table.setItem(row, 2, aligned_item(expense['description'], Qt.AlignLeft | Qt.AlignVCenter))
+                self.expenses_table.setItem(row, 3, centered_item("₹{:.2f}".format(expense['amount'])))
                 
                 delete_btn = QPushButton("Delete")
 

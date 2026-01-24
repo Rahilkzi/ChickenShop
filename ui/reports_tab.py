@@ -9,6 +9,8 @@ from PyQt5.QtCore import Qt
 
 from datetime import datetime
 
+from ui.utils import centered_item
+
 
 class ReportsTab(QWidget):
     def __init__(self, manager):
@@ -18,12 +20,12 @@ class ReportsTab(QWidget):
         
     def initUI(self):
         layout = QVBoxLayout()
-        self.setFont(QFont("Arial", 12))
+        self.setFont(QFont("Arial", 15))
 
         
         # Title
         title = QLabel("Reports")
-        title.setFont(QFont("Arial", 15, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         layout.addWidget(title)
         
         # Report type selection
@@ -80,8 +82,8 @@ class ReportsTab(QWidget):
         
         self.setLayout(layout)
         
-        self.report_table.setFont(QFont("Arial", 11))
-        self.report_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.report_table.setFont(QFont("Arial", 14))
+        self.report_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.report_table.verticalHeader().setDefaultSectionSize(32)
 
         
@@ -120,7 +122,7 @@ class ReportsTab(QWidget):
                 
                 for row, (metric, value) in enumerate(metrics):
                     self.report_table.setItem(row, 0, QTableWidgetItem(metric))
-                    self.report_table.setItem(row, 1, QTableWidgetItem(value))
+                    self.report_table.setItem(row, 1, centered_item(value))
                     
             else:  # Monthly Report
                 month = self.month_input.currentIndex() + 1
@@ -144,7 +146,7 @@ class ReportsTab(QWidget):
                 
                 for row, (metric, value) in enumerate(metrics):
                     self.report_table.setItem(row, 0, QTableWidgetItem(metric))
-                    self.report_table.setItem(row, 1, QTableWidgetItem(value))
+                    self.report_table.setItem(row, 1, centered_item(value))
                     
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to generate report: {str(e)}")

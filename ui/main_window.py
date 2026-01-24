@@ -1,7 +1,7 @@
 import sys
 import os
 from manager import ChickenShopManagement
-from PyQt5.QtWidgets import (QMainWindow, QTabWidget, QMessageBox, QFileDialog, QApplication)
+from PyQt5.QtWidgets import (QMainWindow, QTabWidget, QMessageBox, QFileDialog)
 from PyQt5.QtGui import QFont
 
 from ui.dashboard_tab import DashboardTab
@@ -15,10 +15,6 @@ from ui.reports_tab import ReportsTab
 from ui.expenses_tab import ExpensesTab
 import subprocess
 
-
-
-
-from PyQt5.QtWidgets import QInputDialog, QLineEdit
 
 
 class MainWindow(QMainWindow):
@@ -42,7 +38,7 @@ class MainWindow(QMainWindow):
         
         # Create tabs
         self.tabs = QTabWidget()
-        self.tabs.setFont(QFont("Arial", 12))
+        self.tabs.setFont(QFont("Arial", 15))
         
         self.dashboard_tab = DashboardTab(self.manager)
         self.sales_tab = SalesTab(self.manager)
@@ -84,6 +80,7 @@ class MainWindow(QMainWindow):
         
         # # Show the window
         # self.show()
+    
         
     def get_mysql_bin(self):
         # SAME base-dir logic as embedded_mysql.py

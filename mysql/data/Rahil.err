@@ -1,293 +1,641 @@
-2026-01-23 23:17:47 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
-2026-01-23 23:17:47 0 [Note] InnoDB: Uses event mutexes
-2026-01-23 23:17:47 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
-2026-01-23 23:17:47 0 [Note] InnoDB: Number of pools: 1
-2026-01-23 23:17:47 0 [Note] InnoDB: Using SSE2 crc32 instructions
-2026-01-23 23:17:47 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
-2026-01-23 23:17:47 0 [Note] InnoDB: Completed initialization of buffer pool
-2026-01-23 23:17:47 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=300288
-2026-01-23 23:17:47 0 [Note] InnoDB: Resizing redo log from 2*5242880 to 2*50331648 bytes; LSN=300306
-2026-01-23 23:17:48 0 [Note] InnoDB: Starting to delete and rewrite log files.
-2026-01-23 23:17:48 0 [Note] InnoDB: Setting log file .\ib_logfile101 size to 50331648 bytes
-2026-01-23 23:17:48 0 [Note] InnoDB: Setting log file .\ib_logfile1 size to 50331648 bytes
-2026-01-23 23:17:48 0 [Note] InnoDB: Renaming log file .\ib_logfile101 to .\ib_logfile0
-2026-01-23 23:17:48 0 [Note] InnoDB: New log files created, LSN=300306
-2026-01-23 23:17:48 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
-2026-01-23 23:17:48 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
-2026-01-23 23:17:48 0 [Note] InnoDB: Creating shared tablespace for temporary tables
-2026-01-23 23:17:48 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
-2026-01-23 23:17:48 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
-2026-01-23 23:17:48 0 [Note] InnoDB: Waiting for purge to start
-2026-01-23 23:17:48 0 [Note] InnoDB: 10.4.27 started; log sequence number 300306; transaction id 170
-2026-01-23 23:17:48 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
-2026-01-23 23:17:48 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:17:48 0 [Note] InnoDB: Buffer pool(s) load completed at 260123 23:17:48
-2026-01-23 23:17:48 0 [Note] Server socket created on IP: '::'.
-2026-01-23 23:17:49 0 [Note] Reading of all Master_info entries succeeded
-2026-01-23 23:17:49 0 [Note] Added new Master_info '' to hash table
-2026-01-23 23:17:49 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+2026-01-24 13:30:04 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-01-24 13:30:04 0 [Note] InnoDB: Uses event mutexes
+2026-01-24 13:30:04 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-01-24 13:30:04 0 [Note] InnoDB: Number of pools: 1
+2026-01-24 13:30:04 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-01-24 13:30:04 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-01-24 13:30:04 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-01-24 13:30:04 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=300288
+2026-01-24 13:30:04 0 [Note] InnoDB: Resizing redo log from 2*5242880 to 2*50331648 bytes; LSN=300306
+2026-01-24 13:30:04 0 [Note] InnoDB: Starting to delete and rewrite log files.
+2026-01-24 13:30:04 0 [Note] InnoDB: Setting log file .\ib_logfile101 size to 50331648 bytes
+2026-01-24 13:30:04 0 [Note] InnoDB: Setting log file .\ib_logfile1 size to 50331648 bytes
+2026-01-24 13:30:04 0 [Note] InnoDB: Renaming log file .\ib_logfile101 to .\ib_logfile0
+2026-01-24 13:30:04 0 [Note] InnoDB: New log files created, LSN=300306
+2026-01-24 13:30:05 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-01-24 13:30:05 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-01-24 13:30:05 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-01-24 13:30:05 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-01-24 13:30:05 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-01-24 13:30:05 0 [Note] InnoDB: Waiting for purge to start
+2026-01-24 13:30:05 0 [Note] InnoDB: 10.4.27 started; log sequence number 300306; transaction id 170
+2026-01-24 13:30:05 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-01-24 13:30:05 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:30:05 0 [Note] InnoDB: Buffer pool(s) load completed at 260124 13:30:05
+2026-01-24 13:30:05 0 [Note] Server socket created on IP: '::'.
+2026-01-24 13:30:05 0 [Note] Reading of all Master_info entries succeeded
+2026-01-24 13:30:05 0 [Note] Added new Master_info '' to hash table
+2026-01-24 13:30:05 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
 Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
-2026-01-23 23:17:49 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:17:49 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:19:54 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
-2026-01-23 23:19:54 0 [Note] InnoDB: Uses event mutexes
-2026-01-23 23:19:54 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
-2026-01-23 23:19:54 0 [Note] InnoDB: Number of pools: 1
-2026-01-23 23:19:54 0 [Note] InnoDB: Using SSE2 crc32 instructions
-2026-01-23 23:19:54 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
-2026-01-23 23:19:54 0 [Note] InnoDB: Completed initialization of buffer pool
-2026-01-23 23:19:54 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=360183
-2026-01-23 23:19:54 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
-2026-01-23 23:19:54 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
-2026-01-23 23:19:54 0 [Note] InnoDB: Creating shared tablespace for temporary tables
-2026-01-23 23:19:54 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
-2026-01-23 23:19:54 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
-2026-01-23 23:19:54 0 [Note] InnoDB: Waiting for purge to start
-2026-01-23 23:19:55 0 [Note] InnoDB: 10.4.27 started; log sequence number 360192; transaction id 239
-2026-01-23 23:19:55 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
-2026-01-23 23:19:55 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:19:55 0 [Note] Server socket created on IP: '::'.
-2026-01-23 23:19:55 0 [Note] InnoDB: Buffer pool(s) load completed at 260123 23:19:55
-2026-01-23 23:19:55 0 [Note] Reading of all Master_info entries succeeded
-2026-01-23 23:19:55 0 [Note] Added new Master_info '' to hash table
-2026-01-23 23:19:55 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+2026-01-24 13:30:05 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:30:05 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:34:30 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-01-24 13:34:30 0 [Note] InnoDB: Uses event mutexes
+2026-01-24 13:34:30 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-01-24 13:34:30 0 [Note] InnoDB: Number of pools: 1
+2026-01-24 13:34:30 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-01-24 13:34:30 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-01-24 13:34:30 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-01-24 13:34:30 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=359303
+2026-01-24 13:34:30 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-01-24 13:34:30 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-01-24 13:34:30 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-01-24 13:34:30 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-01-24 13:34:30 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-01-24 13:34:30 0 [Note] InnoDB: Waiting for purge to start
+2026-01-24 13:34:30 0 [Note] InnoDB: 10.4.27 started; log sequence number 359312; transaction id 227
+2026-01-24 13:34:30 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-01-24 13:34:30 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:34:30 0 [Note] Server socket created on IP: '::'.
+2026-01-24 13:34:30 0 [Note] InnoDB: Buffer pool(s) load completed at 260124 13:34:30
+2026-01-24 13:34:30 0 [Note] Reading of all Master_info entries succeeded
+2026-01-24 13:34:30 0 [Note] Added new Master_info '' to hash table
+2026-01-24 13:34:30 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
 Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
-2026-01-23 23:19:55 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:19:55 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:30:58 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
-2026-01-23 23:30:58 0 [Note] InnoDB: Uses event mutexes
-2026-01-23 23:30:58 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
-2026-01-23 23:30:58 0 [Note] InnoDB: Number of pools: 1
-2026-01-23 23:30:58 0 [Note] InnoDB: Using SSE2 crc32 instructions
-2026-01-23 23:30:58 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
-2026-01-23 23:30:58 0 [Note] InnoDB: Completed initialization of buffer pool
-2026-01-23 23:30:58 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=360899
-2026-01-23 23:30:58 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
-2026-01-23 23:30:58 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
-2026-01-23 23:30:58 0 [Note] InnoDB: Creating shared tablespace for temporary tables
-2026-01-23 23:30:58 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
-2026-01-23 23:30:58 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
-2026-01-23 23:30:58 0 [Note] InnoDB: Waiting for purge to start
-2026-01-23 23:30:58 0 [Note] InnoDB: 10.4.27 started; log sequence number 360908; transaction id 252
-2026-01-23 23:30:58 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
-2026-01-23 23:30:58 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:30:58 0 [Note] Server socket created on IP: '::'.
-2026-01-23 23:30:58 0 [Note] InnoDB: Buffer pool(s) load completed at 260123 23:30:58
-2026-01-23 23:30:58 0 [Note] Reading of all Master_info entries succeeded
-2026-01-23 23:30:58 0 [Note] Added new Master_info '' to hash table
-2026-01-23 23:30:58 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
-Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
-2026-01-23 23:30:58 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:30:58 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:31:18 25 [Warning] Aborted connection 25 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:31:27 27 [Warning] Aborted connection 27 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:31:56 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
-2026-01-23 23:31:56 0 [Note] InnoDB: Uses event mutexes
-2026-01-23 23:31:56 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
-2026-01-23 23:31:56 0 [Note] InnoDB: Number of pools: 1
-2026-01-23 23:31:56 0 [Note] InnoDB: Using SSE2 crc32 instructions
-2026-01-23 23:31:56 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
-2026-01-23 23:31:56 0 [Note] InnoDB: Completed initialization of buffer pool
-2026-01-23 23:31:56 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=363461
-2026-01-23 23:31:56 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
-2026-01-23 23:31:56 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
-2026-01-23 23:31:56 0 [Note] InnoDB: Creating shared tablespace for temporary tables
-2026-01-23 23:31:56 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
-2026-01-23 23:31:56 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
-2026-01-23 23:31:56 0 [Note] InnoDB: Waiting for purge to start
-2026-01-23 23:31:56 0 [Note] InnoDB: 10.4.27 started; log sequence number 363470; transaction id 269
-2026-01-23 23:31:56 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
-2026-01-23 23:31:56 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:31:56 0 [Note] InnoDB: Buffer pool(s) load completed at 260123 23:31:56
-2026-01-23 23:31:56 0 [Note] Server socket created on IP: '::'.
-2026-01-23 23:31:56 0 [Note] Reading of all Master_info entries succeeded
-2026-01-23 23:31:56 0 [Note] Added new Master_info '' to hash table
-2026-01-23 23:31:56 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
-Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
-2026-01-23 23:31:56 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:31:56 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:32:54 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
-2026-01-23 23:32:54 0 [Note] InnoDB: Uses event mutexes
-2026-01-23 23:32:54 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
-2026-01-23 23:32:54 0 [Note] InnoDB: Number of pools: 1
-2026-01-23 23:32:54 0 [Note] InnoDB: Using SSE2 crc32 instructions
-2026-01-23 23:32:54 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
-2026-01-23 23:32:54 0 [Note] InnoDB: Completed initialization of buffer pool
-2026-01-23 23:32:54 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=364195
-2026-01-23 23:32:54 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
-2026-01-23 23:32:54 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
-2026-01-23 23:32:54 0 [Note] InnoDB: Creating shared tablespace for temporary tables
-2026-01-23 23:32:54 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
-2026-01-23 23:32:54 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
-2026-01-23 23:32:54 0 [Note] InnoDB: Waiting for purge to start
-2026-01-23 23:32:54 0 [Note] InnoDB: 10.4.27 started; log sequence number 364204; transaction id 282
-2026-01-23 23:32:54 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
-2026-01-23 23:32:54 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:32:54 0 [Note] InnoDB: Buffer pool(s) load completed at 260123 23:32:54
-2026-01-23 23:32:54 0 [Note] Server socket created on IP: '::'.
-2026-01-23 23:32:54 0 [Note] Reading of all Master_info entries succeeded
-2026-01-23 23:32:54 0 [Note] Added new Master_info '' to hash table
-2026-01-23 23:32:54 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
-Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
-2026-01-23 23:32:54 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:32:54 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:35:22 24 [Warning] Aborted connection 24 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:35:22 24 [Warning] Aborted connection 24 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:35:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:35:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:35:22 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-23 23:35:22 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-23 23:35:22 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:35:22 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-23 23:35:22 0 [ERROR] Aborting
-2026-01-23 23:35:52 42 [Warning] Aborted connection 42 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:35:52 42 [Warning] Aborted connection 42 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:35:52 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:35:52 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:35:52 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-23 23:35:52 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-23 23:35:52 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:35:52 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-23 23:35:52 0 [ERROR] Aborting
-2026-01-23 23:41:47 76 [Warning] Aborted connection 76 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:41:47 76 [Warning] Aborted connection 76 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:41:47 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:41:47 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:41:47 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-23 23:41:47 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-23 23:41:47 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:41:47 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-23 23:41:47 0 [ERROR] Aborting
-2026-01-23 23:43:48 99 [Warning] Aborted connection 99 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:43:48 99 [Warning] Aborted connection 99 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:43:48 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:43:48 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:43:48 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-23 23:43:48 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-23 23:43:48 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:43:48 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-23 23:43:48 0 [ERROR] Aborting
-2026-01-23 23:44:25 115 [Warning] Aborted connection 115 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-23 23:44:25 115 [Warning] Aborted connection 115 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-23 23:44:25 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:44:25 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-23 23:44:25 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-23 23:44:25 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-23 23:44:25 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-23 23:44:25 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-23 23:44:25 0 [ERROR] Aborting
-2026-01-24  0:06:34 139 [Warning] Aborted connection 139 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:06:34 139 [Warning] Aborted connection 139 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:06:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:06:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:06:34 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:06:34 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:06:34 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:06:34 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:06:34 0 [ERROR] Aborting
-2026-01-24  0:07:14 156 [Warning] Aborted connection 156 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:07:14 156 [Warning] Aborted connection 156 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:07:14 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:07:14 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:07:14 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:07:14 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:07:14 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:07:14 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:07:14 0 [ERROR] Aborting
-2026-01-24  0:10:17 178 [Warning] Aborted connection 178 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:10:17 178 [Warning] Aborted connection 178 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:10:17 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:10:17 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:10:17 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:10:17 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:10:17 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:10:17 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:10:17 0 [ERROR] Aborting
-2026-01-24  0:11:38 205 [Warning] Aborted connection 205 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:11:38 205 [Warning] Aborted connection 205 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:11:38 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:11:38 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:11:38 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:11:38 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:11:38 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:11:38 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:11:38 0 [ERROR] Aborting
-2026-01-24  0:11:47 221 [Warning] Aborted connection 221 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:11:51 222 [Warning] Aborted connection 222 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:13:31 231 [Warning] Aborted connection 231 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:13:31 231 [Warning] Aborted connection 231 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:13:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:13:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:13:31 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:13:31 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:13:31 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:13:31 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:13:31 0 [ERROR] Aborting
-2026-01-24  0:14:27 248 [Warning] Aborted connection 248 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:14:27 248 [Warning] Aborted connection 248 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:14:27 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:14:27 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:14:27 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:14:27 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:14:27 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:14:27 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:14:27 0 [ERROR] Aborting
-2026-01-24  0:17:00 287 [Warning] Aborted connection 287 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:17:57 290 [Warning] Aborted connection 290 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:17:57 290 [Warning] Aborted connection 290 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:17:57 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:17:57 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:17:57 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:17:57 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:17:57 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:17:57 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:17:57 0 [ERROR] Aborting
-2026-01-24  0:19:35 315 [Warning] Aborted connection 315 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:19:35 315 [Warning] Aborted connection 315 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:19:35 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:19:35 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:19:35 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:19:35 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:19:35 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:19:35 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:19:35 0 [ERROR] Aborting
-2026-01-24  0:19:53 337 [Warning] Aborted connection 337 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:19:55 338 [Warning] Aborted connection 338 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:32:09 354 [Warning] Aborted connection 354 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:32:19 355 [Warning] Aborted connection 355 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:32:19 355 [Warning] Aborted connection 355 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:32:19 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:32:19 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:32:19 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:32:19 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:32:19 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:32:19 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:32:19 0 [ERROR] Aborting
-2026-01-24  0:40:28 372 [Warning] Aborted connection 372 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:40:28 372 [Warning] Aborted connection 372 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:40:28 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:40:28 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:40:28 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:40:28 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:40:28 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:40:28 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:40:28 0 [ERROR] Aborting
-2026-01-24  0:47:42 391 [Warning] Aborted connection 391 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:47:42 391 [Warning] Aborted connection 391 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:47:42 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:47:42 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:47:42 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:47:42 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:47:42 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:47:42 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:47:42 0 [ERROR] Aborting
-2026-01-24  0:47:47 407 [Warning] Aborted connection 407 to db: 'chicken_shop' user: 'root' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:51:05 413 [Warning] Aborted connection 413 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
-2026-01-24  0:51:05 413 [Warning] Aborted connection 413 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
-2026-01-24  0:51:06 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:51:06 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
-2026-01-24  0:51:06 0 [ERROR] Plugin 'InnoDB' init function returned error.
-2026-01-24  0:51:06 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
-2026-01-24  0:51:06 0 [Note] Plugin 'FEEDBACK' is disabled.
-2026-01-24  0:51:06 0 [ERROR] Unknown/unsupported storage engine: InnoDB
-2026-01-24  0:51:06 0 [ERROR] Aborting
+2026-01-24 13:34:30 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:34:30 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:34:56 24 [Warning] Aborted connection 24 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:34:56 24 [Warning] Aborted connection 24 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:34:56 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:34:56 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:34:56 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:34:56 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:34:56 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:34:56 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:34:56 0 [ERROR] Aborting
+2026-01-24 13:35:17 41 [Warning] Aborted connection 41 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:35:17 41 [Warning] Aborted connection 41 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:35:17 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:35:17 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:35:17 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:35:17 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:35:17 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:35:17 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:35:17 0 [ERROR] Aborting
+2026-01-24 13:36:06 60 [Warning] Aborted connection 60 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:36:06 60 [Warning] Aborted connection 60 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:36:06 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:36:06 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:36:06 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:36:06 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:36:06 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:36:07 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:36:07 0 [ERROR] Aborting
+2026-01-24 13:38:48 81 [Warning] Aborted connection 81 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:38:48 81 [Warning] Aborted connection 81 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:38:48 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:38:48 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:38:48 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:38:48 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:38:48 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:38:48 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:38:48 0 [ERROR] Aborting
+2026-01-24 13:39:00 97 [Warning] Aborted connection 97 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:39:00 97 [Warning] Aborted connection 97 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:39:00 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:39:00 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:39:00 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:39:00 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:39:00 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:39:00 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:39:00 0 [ERROR] Aborting
+2026-01-24 13:39:50 113 [Warning] Aborted connection 113 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:39:50 113 [Warning] Aborted connection 113 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:39:50 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:39:50 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:39:50 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:39:50 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:39:50 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:39:50 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:39:50 0 [ERROR] Aborting
+2026-01-24 13:42:49 129 [Warning] Aborted connection 129 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:42:49 129 [Warning] Aborted connection 129 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:42:49 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:42:49 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:42:49 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:42:49 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:42:49 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:42:49 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:42:49 0 [ERROR] Aborting
+2026-01-24 13:43:15 147 [Warning] Aborted connection 147 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:43:15 147 [Warning] Aborted connection 147 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:43:16 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:43:16 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:43:16 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:43:16 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:43:16 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:43:16 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:43:16 0 [ERROR] Aborting
+2026-01-24 13:43:59 163 [Warning] Aborted connection 163 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:43:59 163 [Warning] Aborted connection 163 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:43:59 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:43:59 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:43:59 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:43:59 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:43:59 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:43:59 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:43:59 0 [ERROR] Aborting
+2026-01-24 13:44:46 187 [Warning] Aborted connection 187 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:44:46 187 [Warning] Aborted connection 187 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:44:46 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:44:46 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:44:46 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:44:46 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:44:46 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:44:46 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:44:46 0 [ERROR] Aborting
+2026-01-24 13:45:00 203 [Warning] Aborted connection 203 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:45:00 203 [Warning] Aborted connection 203 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:45:00 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:45:00 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:45:00 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:45:00 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:45:00 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:45:00 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:45:00 0 [ERROR] Aborting
+2026-01-24 13:45:40 221 [Warning] Aborted connection 221 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:45:40 221 [Warning] Aborted connection 221 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:45:40 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:45:40 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:45:40 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:45:40 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:45:40 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:45:40 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:45:40 0 [ERROR] Aborting
+2026-01-24 13:46:30 237 [Warning] Aborted connection 237 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:46:30 237 [Warning] Aborted connection 237 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:46:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:46:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:46:30 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:46:30 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:46:30 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:46:30 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:46:30 0 [ERROR] Aborting
+2026-01-24 13:46:45 257 [Warning] Aborted connection 257 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:46:45 257 [Warning] Aborted connection 257 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:46:45 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:46:45 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:46:45 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:46:45 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:46:45 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:46:45 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:46:45 0 [ERROR] Aborting
+2026-01-24 13:52:28 273 [Warning] Aborted connection 273 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:52:28 273 [Warning] Aborted connection 273 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:52:28 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:52:28 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:52:28 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:52:28 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:52:28 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:52:28 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:52:28 0 [ERROR] Aborting
+2026-01-24 13:52:34 289 [Warning] Aborted connection 289 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:52:34 289 [Warning] Aborted connection 289 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:52:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:52:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:52:34 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:52:34 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:52:34 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:52:34 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:52:34 0 [ERROR] Aborting
+2026-01-24 13:52:45 305 [Warning] Aborted connection 305 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:52:45 305 [Warning] Aborted connection 305 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:52:45 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:52:45 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:52:45 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:52:45 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:52:45 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:52:45 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:52:45 0 [ERROR] Aborting
+2026-01-24 13:53:02 321 [Warning] Aborted connection 321 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:53:02 321 [Warning] Aborted connection 321 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:53:02 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:53:02 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:53:02 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:53:02 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:53:02 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:53:02 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:53:02 0 [ERROR] Aborting
+2026-01-24 13:53:46 342 [Warning] Aborted connection 342 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:53:46 342 [Warning] Aborted connection 342 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:53:46 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:53:46 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:53:46 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:53:46 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:53:46 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:53:46 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:53:46 0 [ERROR] Aborting
+2026-01-24 13:54:53 358 [Warning] Aborted connection 358 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:54:53 358 [Warning] Aborted connection 358 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:54:53 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:54:53 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:54:53 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:54:53 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:54:53 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:54:53 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:54:53 0 [ERROR] Aborting
+2026-01-24 13:55:39 374 [Warning] Aborted connection 374 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:55:39 374 [Warning] Aborted connection 374 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:55:39 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:55:39 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:55:39 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:55:39 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:55:39 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:55:39 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:55:39 0 [ERROR] Aborting
+2026-01-24 13:59:18 390 [Warning] Aborted connection 390 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 13:59:18 390 [Warning] Aborted connection 390 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 13:59:18 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:59:18 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 13:59:18 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 13:59:18 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 13:59:18 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 13:59:18 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 13:59:18 0 [ERROR] Aborting
+2026-01-24 14:04:00 407 [Warning] Aborted connection 407 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:04:00 407 [Warning] Aborted connection 407 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:04:01 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:04:01 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:04:01 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:04:01 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:04:01 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:04:01 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:04:01 0 [ERROR] Aborting
+2026-01-24 14:04:31 423 [Warning] Aborted connection 423 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:04:31 423 [Warning] Aborted connection 423 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:04:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:04:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:04:31 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:04:31 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:04:31 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:04:31 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:04:31 0 [ERROR] Aborting
+2026-01-24 14:04:54 439 [Warning] Aborted connection 439 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:04:54 439 [Warning] Aborted connection 439 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:04:54 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:04:54 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:04:54 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:04:54 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:04:54 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:04:54 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:04:54 0 [ERROR] Aborting
+2026-01-24 14:07:29 455 [Warning] Aborted connection 455 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:07:29 455 [Warning] Aborted connection 455 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:07:29 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:07:29 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:07:29 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:07:29 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:07:29 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:07:29 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:07:29 0 [ERROR] Aborting
+2026-01-24 14:10:05 471 [Warning] Aborted connection 471 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:10:05 471 [Warning] Aborted connection 471 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:10:05 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:10:05 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:10:05 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:10:05 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:10:05 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:10:05 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:10:05 0 [ERROR] Aborting
+2026-01-24 14:10:18 487 [Warning] Aborted connection 487 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:10:18 487 [Warning] Aborted connection 487 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:10:18 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:10:18 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:10:18 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:10:18 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:10:18 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:10:18 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:10:18 0 [ERROR] Aborting
+2026-01-24 14:11:09 503 [Warning] Aborted connection 503 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:11:09 503 [Warning] Aborted connection 503 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:11:09 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:11:09 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:11:09 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:11:09 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:11:09 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:11:09 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:11:09 0 [ERROR] Aborting
+2026-01-24 14:14:08 519 [Warning] Aborted connection 519 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:14:08 519 [Warning] Aborted connection 519 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:14:08 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:14:08 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:14:08 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:14:08 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:14:08 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:14:08 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:14:08 0 [ERROR] Aborting
+2026-01-24 14:16:03 536 [Warning] Aborted connection 536 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:16:03 536 [Warning] Aborted connection 536 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:16:03 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:16:03 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:16:03 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:16:03 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:16:03 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:16:03 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:16:03 0 [ERROR] Aborting
+2026-01-24 14:16:22 552 [Warning] Aborted connection 552 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:16:22 552 [Warning] Aborted connection 552 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:16:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:16:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:16:22 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:16:22 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:16:22 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:16:22 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:16:22 0 [ERROR] Aborting
+2026-01-24 14:16:38 568 [Warning] Aborted connection 568 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:16:38 568 [Warning] Aborted connection 568 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:16:38 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:16:38 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:16:38 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:16:38 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:16:38 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:16:38 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:16:38 0 [ERROR] Aborting
+2026-01-24 14:17:33 584 [Warning] Aborted connection 584 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:17:33 584 [Warning] Aborted connection 584 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:17:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:17:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:17:34 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:17:34 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:17:34 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:17:34 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:17:34 0 [ERROR] Aborting
+2026-01-24 14:19:27 600 [Warning] Aborted connection 600 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:19:27 600 [Warning] Aborted connection 600 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:19:27 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:19:27 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:19:27 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:19:27 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:19:27 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:19:27 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:19:27 0 [ERROR] Aborting
+2026-01-24 14:19:40 616 [Warning] Aborted connection 616 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:19:40 616 [Warning] Aborted connection 616 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:19:40 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:19:40 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:19:40 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:19:40 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:19:40 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:19:40 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:19:40 0 [ERROR] Aborting
+2026-01-24 14:21:27 633 [Warning] Aborted connection 633 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:21:27 633 [Warning] Aborted connection 633 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:21:27 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:21:27 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:21:27 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:21:27 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:21:27 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:21:27 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:21:27 0 [ERROR] Aborting
+2026-01-24 14:22:42 655 [Warning] Aborted connection 655 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:22:42 655 [Warning] Aborted connection 655 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:22:42 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:22:42 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:22:42 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:22:42 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:22:42 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:22:42 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:22:42 0 [ERROR] Aborting
+2026-01-24 14:23:05 671 [Warning] Aborted connection 671 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:23:05 671 [Warning] Aborted connection 671 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:23:05 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:23:05 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:23:05 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:23:05 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:23:05 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:23:05 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:23:05 0 [ERROR] Aborting
+2026-01-24 14:25:22 689 [Warning] Aborted connection 689 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:25:22 689 [Warning] Aborted connection 689 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:25:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:25:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:25:22 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:25:22 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:25:22 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:25:22 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:25:22 0 [ERROR] Aborting
+2026-01-24 14:26:10 705 [Warning] Aborted connection 705 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:26:10 705 [Warning] Aborted connection 705 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:26:11 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:26:11 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:26:11 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:26:11 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:26:11 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:26:11 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:26:11 0 [ERROR] Aborting
+2026-01-24 14:31:24 721 [Warning] Aborted connection 721 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:31:24 721 [Warning] Aborted connection 721 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:31:24 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:31:24 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:31:24 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:31:24 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:31:24 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:31:24 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:31:24 0 [ERROR] Aborting
+2026-01-24 14:33:31 737 [Warning] Aborted connection 737 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:33:31 737 [Warning] Aborted connection 737 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:33:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:33:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:33:31 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:33:31 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:33:31 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:33:31 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:33:31 0 [ERROR] Aborting
+2026-01-24 14:33:54 753 [Warning] Aborted connection 753 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:33:54 753 [Warning] Aborted connection 753 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:33:54 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:33:54 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:33:54 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:33:54 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:33:54 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:33:54 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:33:54 0 [ERROR] Aborting
+2026-01-24 14:35:48 769 [Warning] Aborted connection 769 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:35:48 769 [Warning] Aborted connection 769 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:35:48 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:35:48 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:35:48 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:35:48 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:35:48 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:35:48 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:35:48 0 [ERROR] Aborting
+2026-01-24 14:36:19 785 [Warning] Aborted connection 785 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:36:19 785 [Warning] Aborted connection 785 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:36:20 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:36:20 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:36:20 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:36:20 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:36:20 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:36:20 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:36:20 0 [ERROR] Aborting
+2026-01-24 14:38:30 801 [Warning] Aborted connection 801 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:38:30 801 [Warning] Aborted connection 801 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:38:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:38:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:38:30 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:38:30 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:38:30 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:38:30 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:38:30 0 [ERROR] Aborting
+2026-01-24 14:39:04 817 [Warning] Aborted connection 817 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:39:04 817 [Warning] Aborted connection 817 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:39:04 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:39:04 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:39:04 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:39:04 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:39:04 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:39:04 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:39:04 0 [ERROR] Aborting
+2026-01-24 14:39:46 834 [Warning] Aborted connection 834 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:39:46 834 [Warning] Aborted connection 834 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:39:46 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:39:46 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:39:46 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:39:46 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:39:46 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:39:46 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:39:46 0 [ERROR] Aborting
+2026-01-24 14:40:30 851 [Warning] Aborted connection 851 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:40:30 851 [Warning] Aborted connection 851 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:40:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:40:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:40:30 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:40:30 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:40:30 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:40:30 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:40:30 0 [ERROR] Aborting
+2026-01-24 14:41:55 872 [Warning] Aborted connection 872 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:41:55 872 [Warning] Aborted connection 872 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:41:55 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:41:55 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:41:55 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:41:55 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:41:55 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:41:55 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:41:55 0 [ERROR] Aborting
+2026-01-24 14:42:32 888 [Warning] Aborted connection 888 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:42:32 888 [Warning] Aborted connection 888 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:42:33 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:42:33 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:42:33 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:42:33 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:42:33 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:42:33 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:42:33 0 [ERROR] Aborting
+2026-01-24 14:48:31 904 [Warning] Aborted connection 904 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:48:31 904 [Warning] Aborted connection 904 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:48:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:48:31 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:48:31 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:48:31 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:48:31 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:48:31 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:48:31 0 [ERROR] Aborting
+2026-01-24 14:48:54 920 [Warning] Aborted connection 920 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:48:54 920 [Warning] Aborted connection 920 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:48:54 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:48:54 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:48:54 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:48:54 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:48:54 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:48:54 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:48:54 0 [ERROR] Aborting
+2026-01-24 14:49:22 936 [Warning] Aborted connection 936 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:49:22 936 [Warning] Aborted connection 936 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:49:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:49:22 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:49:22 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:49:22 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:49:22 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:49:22 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:49:22 0 [ERROR] Aborting
+2026-01-24 14:49:38 952 [Warning] Aborted connection 952 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:49:38 952 [Warning] Aborted connection 952 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:49:39 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:49:39 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:49:39 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:49:39 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:49:39 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:49:39 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:49:39 0 [ERROR] Aborting
+2026-01-24 14:57:17 968 [Warning] Aborted connection 968 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:57:17 968 [Warning] Aborted connection 968 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:57:17 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:57:17 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:57:17 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:57:17 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:57:17 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:57:17 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:57:17 0 [ERROR] Aborting
+2026-01-24 14:58:04 984 [Warning] Aborted connection 984 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:58:04 984 [Warning] Aborted connection 984 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:58:04 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:58:04 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:58:04 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:58:04 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:58:04 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:58:04 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:58:04 0 [ERROR] Aborting
+2026-01-24 14:58:30 1000 [Warning] Aborted connection 1000 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 14:58:30 1000 [Warning] Aborted connection 1000 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 14:58:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:58:30 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 14:58:30 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 14:58:30 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 14:58:30 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 14:58:30 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 14:58:30 0 [ERROR] Aborting
+2026-01-24 15:00:19 1016 [Warning] Aborted connection 1016 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 15:00:19 1016 [Warning] Aborted connection 1016 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 15:00:20 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:00:20 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:00:20 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 15:00:20 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 15:00:20 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 15:00:20 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 15:00:20 0 [ERROR] Aborting
+2026-01-24 15:01:34 1036 [Warning] Aborted connection 1036 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 15:01:34 1036 [Warning] Aborted connection 1036 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 15:01:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:01:34 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:01:34 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 15:01:34 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 15:01:34 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 15:01:34 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 15:01:34 0 [ERROR] Aborting
+2026-01-24 15:05:01 1054 [Warning] Aborted connection 1054 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 15:05:01 1054 [Warning] Aborted connection 1054 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 15:05:01 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:05:01 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:05:01 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 15:05:01 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 15:05:01 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 15:05:01 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 15:05:01 0 [ERROR] Aborting
+2026-01-24 15:05:37 1074 [Warning] Aborted connection 1074 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 15:05:37 1074 [Warning] Aborted connection 1074 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 15:05:37 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:05:37 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:05:37 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 15:05:37 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 15:05:37 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 15:05:37 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 15:05:37 0 [ERROR] Aborting
+2026-01-24 15:12:22 1090 [Warning] Aborted connection 1090 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 15:12:22 1090 [Warning] Aborted connection 1090 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 15:12:23 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:12:23 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:12:23 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 15:12:23 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 15:12:23 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 15:12:23 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 15:12:23 0 [ERROR] Aborting
+2026-01-24 15:13:04 1106 [Warning] Aborted connection 1106 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-01-24 15:13:04 1106 [Warning] Aborted connection 1106 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-01-24 15:13:05 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:13:05 0 [ERROR] InnoDB: The innodb_system data file 'ibdata1' must be writable
+2026-01-24 15:13:05 0 [ERROR] Plugin 'InnoDB' init function returned error.
+2026-01-24 15:13:05 0 [ERROR] Plugin 'InnoDB' registration as a STORAGE ENGINE failed.
+2026-01-24 15:13:05 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-01-24 15:13:05 0 [ERROR] Unknown/unsupported storage engine: InnoDB
+2026-01-24 15:13:05 0 [ERROR] Aborting

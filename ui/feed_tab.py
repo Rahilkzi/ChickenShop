@@ -6,6 +6,7 @@ from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout,
 from PyQt5.QtCore import (QDate, Qt)
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
+from ui.utils import centered_item
 
 class FeedTab(QWidget):
     def __init__(self, manager):
@@ -22,7 +23,7 @@ class FeedTab(QWidget):
         
         # Title
         title = QLabel("Add Feed Purchase")
-        title.setFont(QFont("Arial", 15, QFont.Bold))
+        title.setFont(QFont("Arial", 18, QFont.Bold))
         form_layout.addWidget(title)
         
         # Feed form
@@ -59,12 +60,12 @@ class FeedTab(QWidget):
         self.date_input.setCalendarPopup(True)
         feed_form.addRow("Date:", self.date_input)
         
-        form_font = QFont("Arial", 12)
+        form_font = QFont("Arial", 15)
         self.supplier_input.setFont(form_font)
         self.quantity_input.setFont(form_font)
         self.price_input.setFont(form_font)
         self.date_input.setFont(form_font)
-        self.total_label.setFont(QFont("Arial", 12, QFont.Bold))
+        self.total_label.setFont(QFont("Arial", 15, QFont.Bold))
         
         form_layout.addLayout(feed_form)
         
@@ -85,7 +86,7 @@ class FeedTab(QWidget):
         list_layout = QVBoxLayout()
         
         list_title = QLabel("Feed Purchases")
-        list_title.setFont(QFont("Arial", 15, QFont.Bold))
+        list_title.setFont(QFont("Arial", 18, QFont.Bold))
         list_layout.addWidget(list_title)
         
         # Refresh button
@@ -118,10 +119,10 @@ class FeedTab(QWidget):
         footer_layout.setContentsMargins(12, 6, 12, 6)
 
         footer_label = QLabel("SUB TOTAL")
-        footer_label.setFont(QFont("Arial", 12, QFont.Bold))
+        footer_label.setFont(QFont("Arial", 15, QFont.Bold))
 
         self.subtotal_value = QLabel("₹0.00")
-        self.subtotal_value.setFont(QFont("Arial", 12, QFont.Bold))
+        self.subtotal_value.setFont(QFont("Arial", 15, QFont.Bold))
         self.subtotal_value.setAlignment(Qt.AlignRight)
 
         footer_layout.addWidget(footer_label)
@@ -139,9 +140,9 @@ class FeedTab(QWidget):
         
         self.setLayout(layout)
         
-        self.setFont(QFont("Arial", 12))
-        self.feed_table.setFont(QFont("Arial", 11))
-        self.feed_table.horizontalHeader().setFont(QFont("Arial", 12, QFont.Bold))
+        self.setFont(QFont("Arial", 15))
+        self.feed_table.setFont(QFont("Arial", 14))
+        self.feed_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.feed_table.verticalHeader().setDefaultSectionSize(32)
         
         
@@ -156,7 +157,7 @@ class FeedTab(QWidget):
     def make_numeric_item(self, text, value):
         item = QTableWidgetItem(text)
         item.setData(Qt.UserRole, value)   # real numeric value
-        item.setTextAlignment(Qt.AlignRight)
+        item.setTextAlignment(Qt.AlignCenter)
         return item
 
         
@@ -214,8 +215,8 @@ class FeedTab(QWidget):
                 row = self.feed_table.rowCount()
                 self.feed_table.insertRow(row)
 
-                self.feed_table.setItem(row, 0, QTableWidgetItem(purchase['date'].strftime("%d-%m-%Y")))
-                self.feed_table.setItem(row, 1, QTableWidgetItem(purchase['supplier']))
+                self.feed_table.setItem(row, 0, centered_item(purchase['date'].strftime("%d-%m-%Y")))
+                self.feed_table.setItem(row, 1, centered_item(purchase['supplier']))
 
                 self.feed_table.setItem(
                     row, 2,

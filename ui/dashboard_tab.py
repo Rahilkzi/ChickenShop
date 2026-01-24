@@ -21,7 +21,7 @@ class DashboardTab(QWidget):
 
         # Refresh button
         refresh_btn = QPushButton("Refresh Dashboard")
-        refresh_btn.setFont(QFont("Arial", 12))
+        refresh_btn.setFont(QFont("Arial", 15))
         refresh_btn.clicked.connect(self.refresh_data)
         layout.addWidget(refresh_btn)
 
@@ -62,7 +62,7 @@ class DashboardTab(QWidget):
         self.setLayout(layout)
 
         # Global font for tab
-        self.setFont(QFont("Arial", 12))
+        self.setFont(QFont("Arial", 15))
 
         # Initial data load
         self.refresh_data()

@@ -5,6 +5,12 @@ from database import MySQLDatabase
 
 from decimal import Decimal
 
+from PyQt5.QtWidgets import ( 
+                             QTableWidgetItem
+                             )
+from PyQt5.QtCore import Qt
+
+
 
 class ChickenShopManagement:
     def __init__(self):
@@ -726,3 +732,8 @@ class ChickenShopManagement:
         cursor.close()
         connection.close()
         return report
+    
+    def centered_item(self, text):
+        item = QTableWidgetItem(text)
+        item.setTextAlignment(Qt.AlignCenter)
+        return item
