@@ -34,7 +34,7 @@ class MortalityTab(QWidget):
         mortality_form = QFormLayout()
         
         self.count_input = QSpinBox()
-        self.count_input.setMaximum(1000)
+        self.count_input.setMaximum(10000)
         self.count_input.setValue(0)
         mortality_form.addRow("Number of Chickens:", self.count_input)
         

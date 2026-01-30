@@ -164,12 +164,12 @@ class SalesTab(QWidget):
         product_combo.currentIndexChanged.connect(self.update_item_price)
         
         quantity_input = QDoubleSpinBox()
-        quantity_input.setMaximum(1000)
+        quantity_input.setMaximum(10000)
         quantity_input.setValue(1)
         quantity_input.valueChanged.connect(self.update_item_total)
         
         price_input = QDoubleSpinBox()
-        price_input.setMaximum(1000)
+        price_input.setMaximum(100000)
         price_input.setValue(0)
         price_input.setPrefix("₹")
         price_input.valueChanged.connect(self.update_item_total)
