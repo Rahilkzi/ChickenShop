@@ -1,13 +1,13 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QTableWidget, QTableWidgetItem, QLabel, QLineEdit,
                              QComboBox, QDateEdit, QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView
+                             QFormLayout, QHeaderView, QGroupBox
                            )
 from PyQt5.QtCore import QDate
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
 
-from ui.utils import (centered_item, aligned_item)
+from ui.utils import (centered_item, aligned_item, date_item, setup_auto_select, setup_form_navigation)
 
 
 class ExpensesTab(QWidget):
@@ -23,10 +23,9 @@ class ExpensesTab(QWidget):
         form_widget = QWidget()
         form_layout = QVBoxLayout()
         
-        # Title
-        title = QLabel("Add Expense")
-        title.setFont(QFont("Arial", 18, QFont.Bold))
-        form_layout.addWidget(title)
+        # Group Box
+        group_box = QGroupBox("Record Expense")
+        group_layout = QVBoxLayout()
         
         # Expense form
         expense_form = QFormLayout()
@@ -49,12 +48,19 @@ class ExpensesTab(QWidget):
         self.date_input.setCalendarPopup(True)
         expense_form.addRow("Date:", self.date_input)
         
-        form_layout.addLayout(expense_form)
+        group_layout.addLayout(expense_form)
         
         # Submit button
-        submit_btn = QPushButton("Record Expense")
+        submit_btn = QPushButton("Save Expense")
+        submit_btn.setMinimumHeight(40)
         submit_btn.clicked.connect(self.record_expense)
-        form_layout.addWidget(submit_btn)
+        group_layout.addWidget(submit_btn)
+        
+        group_box.setLayout(group_layout)
+        form_layout.addWidget(group_box)
+        
+        # Spacer to push form up
+        form_layout.addStretch()
         
         form_widget.setLayout(form_layout)
         layout.addWidget(form_widget, 1)
@@ -83,12 +89,20 @@ class ExpensesTab(QWidget):
         
         self.setLayout(layout)
 
-        self.setFont(QFont("Arial", 15))
-        self.expenses_table.setFont(QFont("Arial", 14))
-        self.expenses_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        self.setLayout(layout)
+
+        # self.setFont(QFont("Arial", 15))
+        # self.expenses_table.setFont(QFont("Arial", 14))
+        # self.expenses_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.expenses_table.verticalHeader().setDefaultSectionSize(32)
         
+        # Auto-select on focus & Enter navigation
+        form_fields = [self.type_input, self.description_input, self.amount_input, self.date_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, submit_btn)
+        
         self.refresh_expenses()
+        self.type_input.setFocus()
     
     def record_expense(self):
         feed_id = None
@@ -117,6 +131,7 @@ class ExpensesTab(QWidget):
     
     def refresh_expenses(self):
         try:
+            self.expenses_table.setSortingEnabled(False)
             self.expenses_table.setRowCount(0)
             expenses = self.manager.get_expenses()
             
@@ -124,12 +139,13 @@ class ExpensesTab(QWidget):
                 row = self.expenses_table.rowCount()
                 self.expenses_table.insertRow(row)
         
-                self.expenses_table.setItem(row, 0, centered_item(str(expense['date'])))
+                self.expenses_table.setItem(row, 0, date_item(expense['date']))
                 self.expenses_table.setItem(row, 1, centered_item(expense['type']))
                 self.expenses_table.setItem(row, 2, aligned_item(expense['description'], Qt.AlignLeft | Qt.AlignVCenter))
                 self.expenses_table.setItem(row, 3, centered_item("₹{:.2f}".format(expense['amount'])))
                 
                 delete_btn = QPushButton("Delete")
+                delete_btn.setProperty("danger", True)
 
                 # Disable if system-linked
                 if expense["feed_id"] is not None or expense["mortality_id"] is not None:
@@ -142,8 +158,7 @@ class ExpensesTab(QWidget):
 
                 self.expenses_table.setCellWidget(row, 4, delete_btn)
 
-            
-            self.expenses_table.sortItems(0, Qt.AscendingOrder)
+            self.expenses_table.setSortingEnabled(True)
                 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load expenses: {str(e)}")

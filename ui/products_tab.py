@@ -1,11 +1,11 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QTableWidget, QTableWidgetItem, QLabel, QLineEdit,
                              QComboBox, QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView, 
+                             QFormLayout, QHeaderView, QSplitter, QGroupBox
                            )
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
-from ui.utils import centered_item
+from ui.utils import centered_item, setup_auto_select, setup_form_navigation
 from ui.product_EditDialog import ProductEditDialog
 
 
@@ -17,15 +17,19 @@ class ProductsTab(QWidget):
         
     def initUI(self):
         layout = QHBoxLayout()
+        splitter = QSplitter(Qt.Horizontal)
         
         # Left side - form
         form_widget = QWidget()
         form_layout = QVBoxLayout()
         
-        # Title
-        title = QLabel("Add New Product")
-        title.setFont(QFont("Arial", 18, QFont.Bold))
-        form_layout.addWidget(title)
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Group Box
+        group_box = QGroupBox("Add New Product")
+        group_layout = QVBoxLayout()
         
         # Product form
         product_form = QFormLayout()
@@ -47,22 +51,23 @@ class ProductsTab(QWidget):
         self.category_input.addItems(["Chicken", "Eggs", "Feed", "Other"])
         product_form.addRow("Category:", self.category_input)
         
-        form_font = QFont("Arial", 15)
-        self.name_input.setFont(form_font)
-        self.price_input.setFont(form_font)
-        self.unit_input.setFont(form_font)
-        self.category_input.setFont(form_font)
-
-        
-        form_layout.addLayout(product_form)
+        # fonts removed to use global style
+        group_layout.addLayout(product_form)
         
         # Submit button
-        submit_btn = QPushButton("Add Product")
+        submit_btn = QPushButton("Save Product")
+        submit_btn.setMinimumHeight(40)
         submit_btn.clicked.connect(self.add_product)
-        form_layout.addWidget(submit_btn)
+        group_layout.addWidget(submit_btn)
+        
+        group_box.setLayout(group_layout)
+        form_layout.addWidget(group_box)
+        
+        # Spacer
+        form_layout.addStretch()
         
         form_widget.setLayout(form_layout)
-        layout.addWidget(form_widget, 1)
+        splitter.addWidget(form_widget)
         
         # Right side - product list
         list_widget = QWidget()
@@ -84,18 +89,29 @@ class ProductsTab(QWidget):
         list_layout.addWidget(self.products_table)
         
         list_widget.setLayout(list_layout)
-        layout.addWidget(list_widget, 2)
+        splitter.addWidget(list_widget)
+        
+        # Set initial stretch factors
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 2)
+        
+        layout.addWidget(splitter)
         
         self.setLayout(layout)
         
              
-        self.setFont(QFont("Arial", 15))
-        self.products_table.setFont(QFont("Arial", 14))
-        self.products_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        # self.setFont(QFont("Arial", 15))
+        # self.products_table.setFont(QFont("Arial", 14))
+        # self.products_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.products_table.verticalHeader().setDefaultSectionSize(32)
         
+        # Auto-select on focus & Enter navigation
+        form_fields = [self.name_input, self.price_input, self.unit_input, self.category_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, submit_btn)
         
         self.refresh_products()
+        self.name_input.setFocus()
     
     def add_product(self):
         name = self.name_input.text()
@@ -138,13 +154,14 @@ class ProductsTab(QWidget):
                 # Add edit and delete buttons
                 
                 edit_btn = QPushButton("Edit")
-                edit_btn.setFont(QFont("Arial", 14))
+                # edit_btn.setFont(QFont("Arial", 14)) # Removed for global style
                 edit_btn.clicked.connect(lambda checked, pid=product['id']: self.edit_product(pid))
                 self.products_table.setCellWidget(row, 4, edit_btn)
 
                 
                 delete_btn = QPushButton("Delete")
-                delete_btn.setFont(QFont("Arial", 14))
+                delete_btn.setProperty("danger", True)
+                # delete_btn.setFont(QFont("Arial", 14)) # Removed previously
                 delete_btn.clicked.connect(lambda checked, pid=product['id']: self.delete_product(pid))
                 self.products_table.setCellWidget(row, 5, delete_btn)
               

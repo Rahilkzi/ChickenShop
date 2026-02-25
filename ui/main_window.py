@@ -1,6 +1,9 @@
 import sys
 import os
+import subprocess
 from manager import ChickenShopManagement
+from config import Config
+from embedded_mysql import get_mysql_paths
 from PyQt5.QtWidgets import (QMainWindow, QTabWidget, QMessageBox, QFileDialog)
 from PyQt5.QtGui import QFont
 
@@ -13,7 +16,8 @@ from ui.mortality_tab import MortalityTab
 from ui.products_tab import ProductsTab
 from ui.reports_tab import ReportsTab
 from ui.expenses_tab import ExpensesTab
-import subprocess
+from ui.settings_dialog import SettingsDialog
+
 
 
 
@@ -32,13 +36,13 @@ class MainWindow(QMainWindow):
     def initUI(self):
         self.setWindowTitle("Chicken Shop Management System")
         # self.setGeometry(100, 100, 1200, 800)
-        self.resize(1400, 900)
+        self.resize(1200, 800)
+        self.setMinimumSize(1000, 600)
 
 
         
         # Create tabs
         self.tabs = QTabWidget()
-        self.tabs.setFont(QFont("Arial", 15))
         
         self.dashboard_tab = DashboardTab(self.manager)
         self.sales_tab = SalesTab(self.manager)
@@ -74,6 +78,11 @@ class MainWindow(QMainWindow):
         restore_action.triggered.connect(self.restore_database)
 
         file_menu.addSeparator()
+
+        settings_action = file_menu.addAction("Settings")
+        settings_action.triggered.connect(self.open_settings)
+        
+        file_menu.addSeparator()
         
         exit_action = file_menu.addAction('Exit')
         exit_action.triggered.connect(self.close)
@@ -83,25 +92,19 @@ class MainWindow(QMainWindow):
     
         
     def get_mysql_bin(self):
-        # SAME base-dir logic as embedded_mysql.py
-        if getattr(sys, "frozen", False):
-            base_dir = os.path.dirname(sys.executable)
-        else:
-            # go UP from ui/ to project root
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        """Return (mysqldump_path, mysql_path) using centralised path resolution."""
+        paths = get_mysql_paths()
+        bin_dir = os.path.dirname(paths["bin"])  # …/mysql/bin
 
-        mysql_bin = os.path.join(base_dir, "mysql", "bin")
-
-        mysqldump = os.path.join(mysql_bin, "mysqldump.exe")
-        mysql = os.path.join(mysql_bin, "mysql.exe")
+        mysqldump = os.path.join(bin_dir, "mysqldump.exe")
+        mysql_cli = os.path.join(bin_dir, "mysql.exe")
 
         if not os.path.exists(mysqldump):
             raise RuntimeError(f"mysqldump.exe not found at:\n{mysqldump}")
+        if not os.path.exists(mysql_cli):
+            raise RuntimeError(f"mysql.exe not found at:\n{mysql_cli}")
 
-        if not os.path.exists(mysql):
-            raise RuntimeError(f"mysql.exe not found at:\n{mysql}")
-
-        return mysqldump, mysql
+        return mysqldump, mysql_cli
 
 
     def backup_database(self):
@@ -121,11 +124,11 @@ class MainWindow(QMainWindow):
                 mysqldump,
                 "-h", "127.0.0.1",
                 "--protocol=tcp",
-                "-u", self.manager.db_user,
+                "-u", Config.MYSQL_USER,
                 "--routines",
                 "--events",
                 "--single-transaction",
-                self.manager.db_name
+                Config.MYSQL_DATABASE
             ]
 
             result = subprocess.run(
@@ -174,8 +177,8 @@ class MainWindow(QMainWindow):
                 mysql,
                 "-h", "127.0.0.1",
                 "--protocol=tcp",
-                "-u", self.manager.db_user,
-                self.manager.db_name
+                "-u", Config.MYSQL_USER,
+                Config.MYSQL_DATABASE
             ]
 
             result = subprocess.run(
@@ -196,4 +199,8 @@ class MainWindow(QMainWindow):
 
         except Exception as e:
             QMessageBox.critical(self, "Restore Failed", str(e))
+            
+    def open_settings(self):
+        dialog = SettingsDialog(self)
+        dialog.exec_()
             

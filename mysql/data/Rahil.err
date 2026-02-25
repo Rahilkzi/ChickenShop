@@ -1,0 +1,389 @@
+2026-02-20 18:27:14 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-20 18:27:14 0 [Note] InnoDB: Uses event mutexes
+2026-02-20 18:27:14 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-20 18:27:14 0 [Note] InnoDB: Number of pools: 1
+2026-02-20 18:27:14 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-20 18:27:14 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-20 18:27:14 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-20 18:27:14 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=300288
+2026-02-20 18:27:14 0 [Note] InnoDB: Resizing redo log from 2*5242880 to 2*50331648 bytes; LSN=300306
+2026-02-20 18:27:14 0 [Note] InnoDB: Starting to delete and rewrite log files.
+2026-02-20 18:27:14 0 [Note] InnoDB: Setting log file .\ib_logfile101 size to 50331648 bytes
+2026-02-20 18:27:14 0 [Note] InnoDB: Setting log file .\ib_logfile1 size to 50331648 bytes
+2026-02-20 18:27:14 0 [Note] InnoDB: Renaming log file .\ib_logfile101 to .\ib_logfile0
+2026-02-20 18:27:14 0 [Note] InnoDB: New log files created, LSN=300306
+2026-02-20 18:27:14 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-20 18:27:14 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-20 18:27:14 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-20 18:27:14 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-20 18:27:14 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-20 18:27:14 0 [Note] InnoDB: Waiting for purge to start
+2026-02-20 18:27:14 0 [Note] InnoDB: 10.4.27 started; log sequence number 300306; transaction id 170
+2026-02-20 18:27:14 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-20 18:27:14 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-20 18:27:14 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-20 18:27:14 0 [Note] InnoDB: Buffer pool(s) load completed at 260220 18:27:14
+2026-02-20 18:27:14 0 [Note] Reading of all Master_info entries succeeded
+2026-02-20 18:27:14 0 [Note] Added new Master_info '' to hash table
+2026-02-20 18:27:14 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-20 18:27:15 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-20 18:27:15 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-20 18:33:34 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-20 18:33:34 0 [Note] InnoDB: Uses event mutexes
+2026-02-20 18:33:34 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-20 18:33:34 0 [Note] InnoDB: Number of pools: 1
+2026-02-20 18:33:34 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-20 18:33:34 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-20 18:33:34 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-20 18:33:34 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=873081
+2026-02-20 18:33:34 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-20 18:33:34 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-20 18:33:34 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-20 18:33:34 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-20 18:33:34 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-20 18:33:34 0 [Note] InnoDB: Waiting for purge to start
+2026-02-20 18:33:35 0 [Note] InnoDB: 10.4.27 started; log sequence number 873090; transaction id 367
+2026-02-20 18:33:35 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-20 18:33:35 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-20 18:33:35 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-20 18:33:35 0 [Note] InnoDB: Buffer pool(s) load completed at 260220 18:33:35
+2026-02-20 18:33:35 0 [Note] Reading of all Master_info entries succeeded
+2026-02-20 18:33:35 0 [Note] Added new Master_info '' to hash table
+2026-02-20 18:33:35 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-20 18:33:35 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-20 18:33:35 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-20 18:39:22 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-20 18:39:22 0 [Note] InnoDB: Uses event mutexes
+2026-02-20 18:39:22 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-20 18:39:22 0 [Note] InnoDB: Number of pools: 1
+2026-02-20 18:39:22 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-20 18:39:22 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-20 18:39:22 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-20 18:39:22 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=1373822
+2026-02-20 18:39:22 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-20 18:39:22 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-20 18:39:22 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-20 18:39:22 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-20 18:39:22 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-20 18:39:22 0 [Note] InnoDB: Waiting for purge to start
+2026-02-20 18:39:22 0 [Note] InnoDB: 10.4.27 started; log sequence number 1373831; transaction id 510
+2026-02-20 18:39:22 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-20 18:39:22 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-20 18:39:22 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-20 18:39:22 0 [Note] InnoDB: Buffer pool(s) load completed at 260220 18:39:22
+2026-02-20 18:39:22 0 [Note] Reading of all Master_info entries succeeded
+2026-02-20 18:39:22 0 [Note] Added new Master_info '' to hash table
+2026-02-20 18:39:22 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-20 18:39:23 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-20 18:39:23 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:03:52 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-22 22:03:52 0 [Note] InnoDB: Uses event mutexes
+2026-02-22 22:03:52 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-22 22:03:52 0 [Note] InnoDB: Number of pools: 1
+2026-02-22 22:03:52 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-22 22:03:52 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-22 22:03:52 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-22 22:03:52 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=1373840
+2026-02-22 22:03:53 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-22 22:03:53 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-22 22:03:53 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-22 22:03:53 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-22 22:03:53 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-22 22:03:53 0 [Note] InnoDB: Waiting for purge to start
+2026-02-22 22:03:53 0 [Note] InnoDB: 10.4.27 started; log sequence number 1373849; transaction id 510
+2026-02-22 22:03:53 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-22 22:03:53 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-22 22:03:53 0 [Note] InnoDB: Buffer pool(s) load completed at 260222 22:03:53
+2026-02-22 22:03:53 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-22 22:03:53 0 [Note] Reading of all Master_info entries succeeded
+2026-02-22 22:03:53 0 [Note] Added new Master_info '' to hash table
+2026-02-22 22:03:53 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-22 22:03:54 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:03:54 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:25:44 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-22 22:25:44 0 [Note] InnoDB: Uses event mutexes
+2026-02-22 22:25:44 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-22 22:25:44 0 [Note] InnoDB: Number of pools: 1
+2026-02-22 22:25:44 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-22 22:25:44 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-22 22:25:44 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-22 22:25:44 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=1829828
+2026-02-22 22:25:44 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-22 22:25:44 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-22 22:25:44 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-22 22:25:44 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-22 22:25:44 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-22 22:25:44 0 [Note] InnoDB: Waiting for purge to start
+2026-02-22 22:25:44 0 [Note] InnoDB: 10.4.27 started; log sequence number 1829837; transaction id 675
+2026-02-22 22:25:44 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-22 22:25:44 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-22 22:25:44 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-22 22:25:44 0 [Note] InnoDB: Buffer pool(s) load completed at 260222 22:25:44
+2026-02-22 22:25:44 0 [Note] Reading of all Master_info entries succeeded
+2026-02-22 22:25:44 0 [Note] Added new Master_info '' to hash table
+2026-02-22 22:25:44 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-22 22:25:45 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:25:45 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:35:52 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-22 22:35:52 0 [Note] InnoDB: Uses event mutexes
+2026-02-22 22:35:52 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-22 22:35:52 0 [Note] InnoDB: Number of pools: 1
+2026-02-22 22:35:52 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-22 22:35:52 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-22 22:35:52 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-22 22:35:52 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=2331038
+2026-02-22 22:35:52 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-22 22:35:52 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-22 22:35:52 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-22 22:35:52 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-22 22:35:52 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-22 22:35:52 0 [Note] InnoDB: Waiting for purge to start
+2026-02-22 22:35:52 0 [Note] InnoDB: 10.4.27 started; log sequence number 2331047; transaction id 823
+2026-02-22 22:35:52 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-22 22:35:52 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-22 22:35:52 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-22 22:35:52 0 [Note] InnoDB: Buffer pool(s) load completed at 260222 22:35:52
+2026-02-22 22:35:52 0 [Note] Reading of all Master_info entries succeeded
+2026-02-22 22:35:52 0 [Note] Added new Master_info '' to hash table
+2026-02-22 22:35:52 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-22 22:35:53 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:35:53 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:37:13 13 [Warning] Aborted connection 13 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:13 10 [Warning] Aborted connection 10 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:13 12 [Warning] Aborted connection 12 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:13 11 [Warning] Aborted connection 11 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:13 14 [Warning] Aborted connection 14 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:24 15 [Warning] Aborted connection 15 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:37:24 15 [Warning] Aborted connection 15 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:37:32 18 [Warning] Aborted connection 18 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:32 19 [Warning] Aborted connection 19 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:32 20 [Warning] Aborted connection 20 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:32 21 [Warning] Aborted connection 21 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:37:32 17 [Warning] Aborted connection 17 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:41:53 22 [Warning] Aborted connection 22 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:41:53 22 [Warning] Aborted connection 22 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:42:06 28 [Warning] Aborted connection 28 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:06 27 [Warning] Aborted connection 27 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:06 24 [Warning] Aborted connection 24 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:06 26 [Warning] Aborted connection 26 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:06 25 [Warning] Aborted connection 25 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:10 29 [Warning] Aborted connection 29 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:42:10 29 [Warning] Aborted connection 29 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:42:15 31 [Warning] Aborted connection 31 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:15 32 [Warning] Aborted connection 32 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:15 34 [Warning] Aborted connection 34 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:15 35 [Warning] Aborted connection 35 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:15 33 [Warning] Aborted connection 33 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:28 36 [Warning] Aborted connection 36 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-22 22:42:28 36 [Warning] Aborted connection 36 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-22 22:42:33 42 [Warning] Aborted connection 42 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:33 39 [Warning] Aborted connection 39 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:33 38 [Warning] Aborted connection 38 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:33 41 [Warning] Aborted connection 41 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-22 22:42:33 40 [Warning] Aborted connection 40 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:03:03 0 [Note] InnoDB: Mutexes and rw_locks use Windows interlocked functions
+2026-02-25 13:03:03 0 [Note] InnoDB: Uses event mutexes
+2026-02-25 13:03:03 0 [Note] InnoDB: Compressed tables use zlib 1.2.12
+2026-02-25 13:03:03 0 [Note] InnoDB: Number of pools: 1
+2026-02-25 13:03:03 0 [Note] InnoDB: Using SSE2 crc32 instructions
+2026-02-25 13:03:03 0 [Note] InnoDB: Initializing buffer pool, total size = 128M, instances = 1, chunk size = 128M
+2026-02-25 13:03:03 0 [Note] InnoDB: Completed initialization of buffer pool
+2026-02-25 13:03:03 0 [Note] InnoDB: Starting crash recovery from checkpoint LSN=2331609
+2026-02-25 13:03:03 0 [Note] InnoDB: 128 out of 128 rollback segments are active.
+2026-02-25 13:03:03 0 [Note] InnoDB: Removed temporary tablespace data file: "ibtmp1"
+2026-02-25 13:03:03 0 [Note] InnoDB: Creating shared tablespace for temporary tables
+2026-02-25 13:03:03 0 [Note] InnoDB: Setting file '.\ibtmp1' size to 12 MB. Physically writing the file full; Please wait ...
+2026-02-25 13:03:03 0 [Note] InnoDB: File '.\ibtmp1' size is now 12 MB.
+2026-02-25 13:03:03 0 [Note] InnoDB: Waiting for purge to start
+2026-02-25 13:03:03 0 [Note] InnoDB: 10.4.27 started; log sequence number 2331618; transaction id 823
+2026-02-25 13:03:03 0 [Note] InnoDB: Loading buffer pool(s) from C:\Users\rahil\Desktop\ChickenShop-main\mysql\data\ib_buffer_pool
+2026-02-25 13:03:03 0 [Note] Plugin 'FEEDBACK' is disabled.
+2026-02-25 13:03:04 0 [Note] InnoDB: Buffer pool(s) load completed at 260225 13:03:04
+2026-02-25 13:03:04 0 [Note] Server socket created on IP: '127.0.0.1'.
+2026-02-25 13:03:04 0 [Note] Reading of all Master_info entries succeeded
+2026-02-25 13:03:04 0 [Note] Added new Master_info '' to hash table
+2026-02-25 13:03:04 0 [Note] C:\Users\rahil\Desktop\ChickenShop-main\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.27-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2026-02-25 13:03:04 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 13:03:04 8 [Warning] Aborted connection 8 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 13:14:47 14 [Warning] Aborted connection 14 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:14:47 12 [Warning] Aborted connection 12 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:14:47 10 [Warning] Aborted connection 10 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:14:47 11 [Warning] Aborted connection 11 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:14:47 13 [Warning] Aborted connection 13 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:53:59 15 [Warning] Aborted connection 15 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 13:53:59 15 [Warning] Aborted connection 15 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 13:58:58 20 [Warning] Aborted connection 20 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:58:58 19 [Warning] Aborted connection 19 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:58:58 18 [Warning] Aborted connection 18 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:58:58 17 [Warning] Aborted connection 17 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 13:58:58 21 [Warning] Aborted connection 21 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:14 22 [Warning] Aborted connection 22 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:04:14 22 [Warning] Aborted connection 22 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:04:27 28 [Warning] Aborted connection 28 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:27 26 [Warning] Aborted connection 26 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:27 27 [Warning] Aborted connection 27 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:27 25 [Warning] Aborted connection 25 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:27 24 [Warning] Aborted connection 24 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:37 29 [Warning] Aborted connection 29 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:04:37 29 [Warning] Aborted connection 29 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:04:54 31 [Warning] Aborted connection 31 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:54 32 [Warning] Aborted connection 32 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:54 33 [Warning] Aborted connection 33 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:54 35 [Warning] Aborted connection 35 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:04:54 34 [Warning] Aborted connection 34 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:05:16 36 [Warning] Aborted connection 36 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:05:16 36 [Warning] Aborted connection 36 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:06:44 39 [Warning] Aborted connection 39 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:06:44 38 [Warning] Aborted connection 38 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:06:44 42 [Warning] Aborted connection 42 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:06:44 41 [Warning] Aborted connection 41 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:06:44 40 [Warning] Aborted connection 40 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:08:34 43 [Warning] Aborted connection 43 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:08:34 43 [Warning] Aborted connection 43 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:16:31 45 [Warning] Aborted connection 45 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:31 48 [Warning] Aborted connection 48 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:31 47 [Warning] Aborted connection 47 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:31 49 [Warning] Aborted connection 49 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:31 46 [Warning] Aborted connection 46 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:36 50 [Warning] Aborted connection 50 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:16:36 50 [Warning] Aborted connection 50 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:16:58 54 [Warning] Aborted connection 54 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:58 52 [Warning] Aborted connection 52 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:58 56 [Warning] Aborted connection 56 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:58 55 [Warning] Aborted connection 55 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:16:58 53 [Warning] Aborted connection 53 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:17:03 57 [Warning] Aborted connection 57 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:17:03 57 [Warning] Aborted connection 57 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:17:46 62 [Warning] Aborted connection 62 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:17:46 59 [Warning] Aborted connection 59 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:17:46 61 [Warning] Aborted connection 61 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:17:46 63 [Warning] Aborted connection 63 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:17:46 60 [Warning] Aborted connection 60 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:18:31 64 [Warning] Aborted connection 64 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:18:31 64 [Warning] Aborted connection 64 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:22:19 68 [Warning] Aborted connection 68 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:19 70 [Warning] Aborted connection 70 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:19 67 [Warning] Aborted connection 67 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:19 66 [Warning] Aborted connection 66 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:19 69 [Warning] Aborted connection 69 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:24 71 [Warning] Aborted connection 71 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:22:24 71 [Warning] Aborted connection 71 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:22:41 73 [Warning] Aborted connection 73 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:41 74 [Warning] Aborted connection 74 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:41 75 [Warning] Aborted connection 75 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:41 77 [Warning] Aborted connection 77 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:41 76 [Warning] Aborted connection 76 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:22:46 78 [Warning] Aborted connection 78 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:22:46 78 [Warning] Aborted connection 78 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:23:04 81 [Warning] Aborted connection 81 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:04 83 [Warning] Aborted connection 83 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:04 84 [Warning] Aborted connection 84 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:04 82 [Warning] Aborted connection 82 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:04 80 [Warning] Aborted connection 80 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:09 85 [Warning] Aborted connection 85 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:23:09 85 [Warning] Aborted connection 85 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:23:20 90 [Warning] Aborted connection 90 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:20 88 [Warning] Aborted connection 88 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:20 89 [Warning] Aborted connection 89 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:20 91 [Warning] Aborted connection 91 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:20 87 [Warning] Aborted connection 87 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:23:25 92 [Warning] Aborted connection 92 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:23:25 92 [Warning] Aborted connection 92 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:25:28 94 [Warning] Aborted connection 94 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:25:28 95 [Warning] Aborted connection 95 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:25:28 97 [Warning] Aborted connection 97 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:25:28 96 [Warning] Aborted connection 96 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:25:28 98 [Warning] Aborted connection 98 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:26:54 99 [Warning] Aborted connection 99 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:26:54 99 [Warning] Aborted connection 99 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:27:06 102 [Warning] Aborted connection 102 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:06 101 [Warning] Aborted connection 101 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:06 105 [Warning] Aborted connection 105 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:06 104 [Warning] Aborted connection 104 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:06 103 [Warning] Aborted connection 103 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:11 106 [Warning] Aborted connection 106 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:27:11 106 [Warning] Aborted connection 106 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 14:27:51 109 [Warning] Aborted connection 109 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:51 108 [Warning] Aborted connection 108 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:51 110 [Warning] Aborted connection 110 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:51 112 [Warning] Aborted connection 112 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:27:51 111 [Warning] Aborted connection 111 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 14:59:39 113 [Warning] Aborted connection 113 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 14:59:39 113 [Warning] Aborted connection 113 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:01:22 118 [Warning] Aborted connection 118 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:01:22 117 [Warning] Aborted connection 117 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:01:22 115 [Warning] Aborted connection 115 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:01:22 119 [Warning] Aborted connection 119 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:01:22 116 [Warning] Aborted connection 116 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:18 120 [Warning] Aborted connection 120 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:03:18 120 [Warning] Aborted connection 120 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:03:31 123 [Warning] Aborted connection 123 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:31 125 [Warning] Aborted connection 125 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:31 122 [Warning] Aborted connection 122 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:31 124 [Warning] Aborted connection 124 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:31 126 [Warning] Aborted connection 126 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:37 127 [Warning] Aborted connection 127 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:03:37 127 [Warning] Aborted connection 127 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:03:43 129 [Warning] Aborted connection 129 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:43 130 [Warning] Aborted connection 130 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:43 132 [Warning] Aborted connection 132 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:43 131 [Warning] Aborted connection 131 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:03:43 133 [Warning] Aborted connection 133 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:05:17 134 [Warning] Aborted connection 134 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:05:17 134 [Warning] Aborted connection 134 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:09:32 137 [Warning] Aborted connection 137 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:09:32 138 [Warning] Aborted connection 138 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:09:32 139 [Warning] Aborted connection 139 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:09:32 140 [Warning] Aborted connection 140 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:09:32 136 [Warning] Aborted connection 136 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:10:18 141 [Warning] Aborted connection 141 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:10:18 141 [Warning] Aborted connection 141 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:12:29 147 [Warning] Aborted connection 147 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:12:29 145 [Warning] Aborted connection 145 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:12:29 143 [Warning] Aborted connection 143 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:12:29 144 [Warning] Aborted connection 144 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:12:29 146 [Warning] Aborted connection 146 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:13:57 148 [Warning] Aborted connection 148 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:13:57 148 [Warning] Aborted connection 148 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:16:50 154 [Warning] Aborted connection 154 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:16:50 152 [Warning] Aborted connection 152 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:16:50 151 [Warning] Aborted connection 151 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:16:50 153 [Warning] Aborted connection 153 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:16:50 150 [Warning] Aborted connection 150 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:16:55 155 [Warning] Aborted connection 155 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:16:55 155 [Warning] Aborted connection 155 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:20:00 160 [Warning] Aborted connection 160 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:20:00 159 [Warning] Aborted connection 159 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:20:00 158 [Warning] Aborted connection 158 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:20:00 161 [Warning] Aborted connection 161 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:20:00 157 [Warning] Aborted connection 157 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:20:51 162 [Warning] Aborted connection 162 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:20:51 162 [Warning] Aborted connection 162 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:26:32 168 [Warning] Aborted connection 168 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:26:32 165 [Warning] Aborted connection 165 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:26:32 166 [Warning] Aborted connection 166 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:26:32 164 [Warning] Aborted connection 164 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:26:32 167 [Warning] Aborted connection 167 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:26:37 169 [Warning] Aborted connection 169 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:26:37 169 [Warning] Aborted connection 169 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:29:16 171 [Warning] Aborted connection 171 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:16 172 [Warning] Aborted connection 172 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:16 175 [Warning] Aborted connection 175 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:16 174 [Warning] Aborted connection 174 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:16 173 [Warning] Aborted connection 173 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:24 176 [Warning] Aborted connection 176 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:29:24 176 [Warning] Aborted connection 176 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)
+2026-02-25 15:29:32 181 [Warning] Aborted connection 181 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:32 180 [Warning] Aborted connection 180 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:32 178 [Warning] Aborted connection 178 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:32 182 [Warning] Aborted connection 182 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:29:32 179 [Warning] Aborted connection 179 to db: 'chicken_shop' user: 'root' host: '' (Got an error reading communication packets)
+2026-02-25 15:30:55 183 [Warning] Aborted connection 183 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (Got an error reading communication packets)
+2026-02-25 15:30:55 183 [Warning] Aborted connection 183 to db: 'unconnected' user: 'unauthenticated' host: 'localhost' (This connection closed normally without authentication)

@@ -82,8 +82,8 @@ class ReportsTab(QWidget):
         
         self.setLayout(layout)
         
-        self.report_table.setFont(QFont("Arial", 14))
-        self.report_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        # self.report_table.setFont(QFont("Arial", 14))
+        # self.report_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.report_table.verticalHeader().setDefaultSectionSize(32)
 
         

@@ -1,8 +1,10 @@
+# ```python
 import mysql.connector
-from mysql.connector import Error
+from mysql.connector import Error, pooling
 import logging
 from config import Config
 from datetime import datetime
+from contextlib import contextmanager
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -11,17 +13,102 @@ logger = logging.getLogger(__name__)
 class MySQLDatabase:
     def __init__(self):
         self.config = Config.get_mysql_config()
+        self.pool = None
         self.init_database()
+        self.init_pool()
         self.init_tables()
+        self.check_schema_updates()
+        
+    def init_pool(self):
+        """Initialize connection pool"""
+        try:
+            pool_config = self.config.copy()
+            pool_config['pool_name'] = "chicken_shop_pool"
+            pool_config['pool_size'] = 5
+            
+            self.pool = mysql.connector.pooling.MySQLConnectionPool(**pool_config)
+            logger.info("Connection pool initialized successfully")
+        except Error as e:
+            logger.error(f"Error initializing connection pool: {e}")
+            raise
+
+    def check_schema_updates(self):
+        """Check and apply schema updates"""
+        try:
+            connection = self.get_connection()
+            cursor = connection.cursor()
+            
+            # Check if feed_id exists in expenses table
+            cursor.execute("SHOW COLUMNS FROM expenses LIKE 'feed_id'")
+            if not cursor.fetchone():
+                logger.info("Adding feed_id column to expenses table...")
+                cursor.execute("ALTER TABLE expenses ADD COLUMN feed_id INT NULL AFTER id")
+                connection.commit()
+                logger.info("Added feed_id column to expenses table")
+
+            # Check if mortality_id exists in expenses table
+            cursor.execute("SHOW COLUMNS FROM expenses LIKE 'mortality_id'")
+            if not cursor.fetchone():
+                logger.info("Adding mortality_id column to expenses table...")
+                cursor.execute("ALTER TABLE expenses ADD COLUMN mortality_id INT NULL AFTER feed_id")
+                connection.commit()
+                logger.info("Added mortality_id column to expenses table")
+
+            # Check if customer_id exists in expenses table
+            cursor.execute("SHOW COLUMNS FROM expenses LIKE 'customer_id'")
+            if not cursor.fetchone():
+                logger.info("Adding customer_id column to expenses table...")
+                cursor.execute("ALTER TABLE expenses ADD COLUMN customer_id INT NULL AFTER mortality_id")
+                cursor.execute("ALTER TABLE expenses ADD CONSTRAINT fk_expenses_customer FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL")
+                connection.commit()
+                logger.info("Added customer_id column to expenses table")
+            
+            cursor.close()
+            connection.close()
+            
+        except Error as e:
+            logger.error(f"Error checking schema updates: {e}")
+            # Don't raise, just log - might be permission issue or already exists
+
     
     def get_connection(self):
-        """Create and return a database connection"""
+        """Get a connection from the pool"""
         try:
-            connection = mysql.connector.connect(**self.config)
-            return connection
+            if not self.pool:
+                self.init_pool()
+            return self.pool.get_connection()
         except Error as e:
-            logger.error(f"Error connecting to MySQL: {e}")
+            logger.error(f"Error getting connection from pool: {e}")
             raise
+    
+    @contextmanager
+    def get_cursor(self, dictionary=False):
+        """
+        Context manager for database cursor.
+        Automatically handles connection, commit, rollback, and closing.
+        """
+        connection = None
+        cursor = None
+        try:
+            connection = self.get_connection()
+            cursor = connection.cursor(dictionary=dictionary)
+            yield cursor
+            connection.commit()
+        except Error as e:
+            if connection:
+                connection.rollback()
+            logger.error(f"Database error: {e}")
+            raise
+        except Exception as e:
+            if connection:
+                connection.rollback()
+            logger.error(f"Unexpected error: {e}")
+            raise
+        finally:
+            if cursor:
+                cursor.close()
+            if connection:
+                connection.close()
     
     def init_database(self):
         """Initialize database if it doesn't exist"""
@@ -117,11 +204,13 @@ class MySQLDatabase:
                     id INT AUTO_INCREMENT PRIMARY KEY,
                     feed_id INT NULL,
                     mortality_id INT NULL,
+                    customer_id INT NULL,
                     date DATE,
                     type VARCHAR(100),
                     description TEXT,
                     amount DECIMAL(10,2),
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE SET NULL
                 )
                 """,
                 """

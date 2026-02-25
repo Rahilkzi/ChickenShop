@@ -2,11 +2,11 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout,
                              QPushButton, QTableWidget, QTableWidgetItem, 
                              QLabel, QLineEdit, QTextEdit,
                              QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView)
+                             QFormLayout, QHeaderView, QGroupBox)
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
 
-from ui.utils import centered_item
+from ui.utils import centered_item, setup_auto_select, setup_form_navigation
 
 
 class EmployeesTab(QWidget):
@@ -22,10 +22,13 @@ class EmployeesTab(QWidget):
         form_widget = QWidget()
         form_layout = QVBoxLayout()
         
-        # Title
-        title = QLabel("Add New Employee")
-        title.setFont(QFont("Arial", 18, QFont.Bold))
-        form_layout.addWidget(title)
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Group Box
+        group_box = QGroupBox("Add New Employee")
+        group_layout = QVBoxLayout()
         
         # Employee form
         employee_form = QFormLayout()
@@ -49,12 +52,19 @@ class EmployeesTab(QWidget):
         self.salary_input.setPrefix("₹")
         employee_form.addRow("Salary:", self.salary_input)
         
-        form_layout.addLayout(employee_form)
+        group_layout.addLayout(employee_form)
         
         # Submit button
-        submit_btn = QPushButton("Add Employee")
+        submit_btn = QPushButton("Save Employee")
+        submit_btn.setMinimumHeight(40)
         submit_btn.clicked.connect(self.add_employee)
-        form_layout.addWidget(submit_btn)
+        group_layout.addWidget(submit_btn)
+        
+        group_box.setLayout(group_layout)
+        form_layout.addWidget(group_box)
+        
+        # Spacer
+        form_layout.addStretch()
         
         form_widget.setLayout(form_layout)
         layout.addWidget(form_widget, 1)
@@ -83,14 +93,18 @@ class EmployeesTab(QWidget):
         
         self.setLayout(layout)
         
-        self.setFont(QFont("Arial", 15))
-        self.employees_table.setFont(QFont("Arial", 14))
-        self.employees_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        # self.setFont(QFont("Arial", 15))
+        # self.employees_table.setFont(QFont("Arial", 14))
+        # self.employees_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.employees_table.verticalHeader().setDefaultSectionSize(32)
-
-
+        
+        # Auto-select on focus & Enter navigation
+        form_fields = [self.name_input, self.phone_input, self.address_input, self.position_input, self.salary_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, submit_btn)
         
         self.refresh_employees()
+        self.name_input.setFocus()
     
     def add_employee(self):
         name = self.name_input.text()
@@ -135,6 +149,7 @@ class EmployeesTab(QWidget):
                 self.employees_table.setItem(row, 3, centered_item("₹{:.2f}".format(employee['salary'])))
                 
                 delete_btn = QPushButton("Delete")
+                delete_btn.setProperty("danger", True)
                 delete_btn.clicked.connect(lambda checked, eid=employee['id']: self.delete_employee(eid))
                 self.employees_table.setCellWidget(row, 4, delete_btn)
             self.employees_table.sortItems(0, Qt.AscendingOrder)

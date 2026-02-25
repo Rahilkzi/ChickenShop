@@ -17,8 +17,11 @@ logging.getLogger("mysql.connector").setLevel(logging.WARNING)
 
 
 
+from ui.styles import apply_styles
+
 def main():
     app = QApplication(sys.argv)
+    apply_styles(app)
 
     # 1. Show splash immediately
     splash = SplashScreen()

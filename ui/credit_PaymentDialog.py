@@ -3,6 +3,7 @@ from PyQt5.QtWidgets import (QVBoxLayout,  QLabel,
                              QFormLayout, QDialog,
                              QDialogButtonBox)
 from PyQt5.QtCore import QDate
+from ui.utils import setup_auto_select, setup_form_navigation
 
 
 
@@ -44,6 +45,13 @@ class CreditPaymentDialog(QDialog):
         layout.addWidget(button_box)
         
         self.setLayout(layout)
+        
+        # Auto-select on focus & Enter navigation
+        ok_btn = button_box.button(QDialogButtonBox.Ok)
+        form_fields = [self.amount_input, self.date_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, ok_btn)
+        self.amount_input.setFocus()
     
     def accept(self):
         amount = self.amount_input.value()

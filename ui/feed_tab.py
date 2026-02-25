@@ -1,12 +1,12 @@
 from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QTableWidget, QTableWidgetItem, QLabel, QLineEdit,
                              QDateEdit, QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView,QComboBox
+                             QFormLayout, QHeaderView,QComboBox, QGroupBox
                              )
 from PyQt5.QtCore import (QDate, Qt)
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
-from ui.utils import centered_item
+from ui.utils import centered_item, date_item, setup_auto_select, setup_form_navigation
 
 class FeedTab(QWidget):
     def __init__(self, manager):
@@ -21,10 +21,13 @@ class FeedTab(QWidget):
         form_widget = QWidget()
         form_layout = QVBoxLayout()
         
-        # Title
-        title = QLabel("Add Feed Purchase")
-        title.setFont(QFont("Arial", 18, QFont.Bold))
-        form_layout.addWidget(title)
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Group Box
+        group_box = QGroupBox("Add Feed Purchase")
+        group_layout = QVBoxLayout()
         
         # Feed form
         feed_form = QFormLayout()
@@ -61,13 +64,13 @@ class FeedTab(QWidget):
         feed_form.addRow("Date:", self.date_input)
         
         form_font = QFont("Arial", 15)
-        self.supplier_input.setFont(form_font)
-        self.quantity_input.setFont(form_font)
-        self.price_input.setFont(form_font)
-        self.date_input.setFont(form_font)
-        self.total_label.setFont(QFont("Arial", 15, QFont.Bold))
+        # self.supplier_input.setFont(form_font) # Removed to use global style
+        # self.quantity_input.setFont(form_font)
+        # self.price_input.setFont(form_font)
+        # self.date_input.setFont(form_font)
+        self.total_label.setFont(QFont("Arial", 12, QFont.Bold))
         
-        form_layout.addLayout(feed_form)
+        group_layout.addLayout(feed_form)
         
         # Connect signals
         self.quantity_input.valueChanged.connect(self.update_total)
@@ -75,8 +78,15 @@ class FeedTab(QWidget):
         
         # Submit button
         submit_btn = QPushButton("Record Purchase")
+        submit_btn.setMinimumHeight(40)
         submit_btn.clicked.connect(self.record_purchase)
-        form_layout.addWidget(submit_btn)
+        group_layout.addWidget(submit_btn)
+        
+        group_box.setLayout(group_layout)
+        form_layout.addWidget(group_box)
+        
+        # Spacer
+        form_layout.addStretch()
         
         form_widget.setLayout(form_layout)
         layout.addWidget(form_widget, 1)
@@ -118,19 +128,25 @@ class FeedTab(QWidget):
         footer_layout = QHBoxLayout(footer)
         footer_layout.setContentsMargins(12, 6, 12, 6)
 
-        footer_label = QLabel("SUB TOTAL")
+        # Total Quantity Label
+        self.qty_total_label = QLabel("Total Qty: 0.00 kg")
+        self.qty_total_label.setFont(QFont("Arial", 12, QFont.Bold))
+        
+        # Subtotal Label
+        footer_label = QLabel("Total Amount:")
         footer_label.setFont(QFont("Arial", 15, QFont.Bold))
 
         self.subtotal_value = QLabel("₹0.00")
         self.subtotal_value.setFont(QFont("Arial", 15, QFont.Bold))
         self.subtotal_value.setAlignment(Qt.AlignRight)
 
-        footer_layout.addWidget(footer_label)
+        footer_layout.addWidget(self.qty_total_label)
         footer_layout.addStretch()
+        footer_layout.addWidget(footer_label)
         footer_layout.addWidget(self.subtotal_value)
 
         footer.setStyleSheet("""
-            background-color: #f2f2f2;
+            background-color: #2b2b2b;
             border-top: 1px solid #c0c0c0;
         """)
 
@@ -140,13 +156,18 @@ class FeedTab(QWidget):
         
         self.setLayout(layout)
         
-        self.setFont(QFont("Arial", 15))
-        self.feed_table.setFont(QFont("Arial", 14))
-        self.feed_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        # self.setFont(QFont("Arial", 15))
+        # self.feed_table.setFont(QFont("Arial", 14))
+        # self.feed_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.feed_table.verticalHeader().setDefaultSectionSize(32)
         
+        # Auto-select on focus & Enter navigation
+        form_fields = [self.supplier_input, self.quantity_input, self.price_input, self.date_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, submit_btn)
         
         self.refresh_feed_purchases()
+        self.supplier_input.setFocus()
     
     def update_total(self):
         quantity = self.quantity_input.value()
@@ -163,17 +184,32 @@ class FeedTab(QWidget):
         
     
     def update_subtotal(self):
-        subtotal = 0.0
+        total_qty = 0.0
+        total_amount = 0.0
 
         for row in range(self.feed_table.rowCount()):
-            item = self.feed_table.item(row, 4)  # TOTAL column
-            if item:
-                try:
-                    subtotal += float(item.text().replace("₹", "").strip())
-                except ValueError:
-                    pass
+            # Quantity (Column 2)
+            qty_item = self.feed_table.item(row, 2)
+            if qty_item:
+                val = qty_item.data(Qt.UserRole)
+                if val is not None:
+                    try:
+                        total_qty += float(val)
+                    except (ValueError, TypeError):
+                        pass
 
-        self.subtotal_value.setText(f"₹{subtotal:.2f}")
+            # Total Amount (Column 4)
+            amt_item = self.feed_table.item(row, 4)
+            if amt_item:
+                val = amt_item.data(Qt.UserRole)
+                if val is not None:
+                    try:
+                        total_amount += float(val)
+                    except (ValueError, TypeError):
+                        pass
+
+        self.qty_total_label.setText(f"Total Qty: {total_qty:.2f} kg")
+        self.subtotal_value.setText(f"₹{total_amount:.2f}")
 
         
     def record_purchase(self):
@@ -215,7 +251,7 @@ class FeedTab(QWidget):
                 row = self.feed_table.rowCount()
                 self.feed_table.insertRow(row)
 
-                self.feed_table.setItem(row, 0, centered_item(purchase['date'].strftime("%d-%m-%Y")))
+                self.feed_table.setItem(row, 0, date_item(purchase['date']))
                 self.feed_table.setItem(row, 1, centered_item(purchase['supplier']))
 
                 self.feed_table.setItem(
@@ -234,6 +270,7 @@ class FeedTab(QWidget):
                 )
                 
                 delete_btn = QPushButton("Delete")
+                delete_btn.setProperty("danger", True)
                 delete_btn.clicked.connect(
                     lambda _, pid=purchase["id"]: self.delete_feed_purchase(pid)
                 )

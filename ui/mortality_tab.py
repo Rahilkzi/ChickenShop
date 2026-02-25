@@ -1,12 +1,12 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QTableWidget, QLabel, QLineEdit,
                              QDateEdit, QSpinBox, QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView
+                             QFormLayout, QHeaderView, QGroupBox
                              )
 from PyQt5.QtCore import QDate
 from PyQt5.QtGui import QFont
 from PyQt5.QtCore import Qt
-from ui.utils import (centered_item, aligned_item)
+from ui.utils import (centered_item, aligned_item, setup_auto_select, setup_form_navigation)
 
 
 
@@ -25,10 +25,13 @@ class MortalityTab(QWidget):
         form_widget = QWidget()
         form_layout = QVBoxLayout()
         
-        # Title
-        title = QLabel("Add Mortality Record")
-        title.setFont(QFont("Arial", 18, QFont.Bold))
-        form_layout.addWidget(title)
+        # Left side - form
+        form_widget = QWidget()
+        form_layout = QVBoxLayout()
+        
+        # Group Box
+        group_box = QGroupBox("Add Mortality Record")
+        group_layout = QVBoxLayout()
         
         # Mortality form
         mortality_form = QFormLayout()
@@ -53,18 +56,24 @@ class MortalityTab(QWidget):
         mortality_form.addRow("Date:", self.date_input)
         
         form_font = QFont("Arial", 15)
-        self.count_input.setFont(form_font)
-        self.reason_input.setFont(form_font)
-        self.loss_input.setFont(form_font)
-        self.date_input.setFont(form_font)
+        # self.count_input.setFont(form_font) # Removed for global style
+        # self.reason_input.setFont(form_font)
+        # self.loss_input.setFont(form_font)
+        # self.date_input.setFont(form_font)
 
-        
-        form_layout.addLayout(mortality_form)
+        group_layout.addLayout(mortality_form)
         
         # Submit button
         submit_btn = QPushButton("Record Mortality")
+        submit_btn.setMinimumHeight(40)
         submit_btn.clicked.connect(self.record_mortality)
-        form_layout.addWidget(submit_btn)
+        group_layout.addWidget(submit_btn)
+        
+        group_box.setLayout(group_layout)
+        form_layout.addWidget(group_box)
+        
+        # Spacer
+        form_layout.addStretch()
         
         form_widget.setLayout(form_layout)
         layout.addWidget(form_widget, 1)
@@ -92,10 +101,17 @@ class MortalityTab(QWidget):
         layout.addWidget(list_widget, 2)
         
         self.setLayout(layout)
-        self.mortality_table.setFont(QFont("Arial", 14))
-        self.mortality_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        # self.mortality_table.setFont(QFont("Arial", 14))
+        # self.mortality_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.mortality_table.verticalHeader().setDefaultSectionSize(32)
+        
+        # Auto-select on focus & Enter navigation
+        form_fields = [self.count_input, self.reason_input, self.loss_input, self.date_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, submit_btn)
+        
         self.refresh_mortality_records()
+        self.count_input.setFocus()
         
     
     def record_mortality(self):
@@ -137,6 +153,7 @@ class MortalityTab(QWidget):
                 self.mortality_table.setItem(row, 3, centered_item("₹{:.2f}".format(record['loss_amount'])))
                 
                 delete_btn = QPushButton("Delete") 
+                delete_btn.setProperty("danger", True)
                 delete_btn.clicked.connect(
                     lambda _, rid=record["id"]: self.delete_mortality_record(rid)
                 )

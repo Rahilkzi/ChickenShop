@@ -1,11 +1,11 @@
 from PyQt5.QtWidgets import ( QWidget, QVBoxLayout, QHBoxLayout, 
                              QPushButton, QTableWidget, QTableWidgetItem, QLabel,
-                             QComboBox,QDoubleSpinBox, QMessageBox,
-                             QFormLayout, QHeaderView, 
+                             QComboBox, QDoubleSpinBox, QDateEdit, QMessageBox,
+                             QFormLayout, QHeaderView, QSplitter, QGroupBox, QCompleter
                             )
 from PyQt5.QtGui import QFont
-from PyQt5.QtCore import Qt
-from ui.utils import centered_item
+from PyQt5.QtCore import Qt, QEvent, QTimer, QDate
+from ui.utils import centered_item, date_item, setup_auto_select, setup_form_navigation
 
 class SalesTab(QWidget):
     def __init__(self, manager):
@@ -15,64 +15,71 @@ class SalesTab(QWidget):
         
     def initUI(self):
         layout = QHBoxLayout()
-        self.setFont(QFont("Arial", 15))
+        splitter = QSplitter(Qt.Horizontal)
+        # self.setFont(QFont("Arial", 15))
 
         
         # Left side - form
         form_widget = QWidget()
         form_layout = QVBoxLayout()
         
-        # Title
-        title = QLabel("Add New Sale")
-        title.setFont(QFont("Arial", 18, QFont.Bold))
-        form_layout.addWidget(title)
+        # Group Box for New Sale
+        sale_group = QGroupBox("New Sale Details")
+        group_layout = QVBoxLayout()
         
-        # Refresh customers button
-        refresh_customers_btn = QPushButton("Refresh Customers")
-        refresh_customers_btn.clicked.connect(self.refresh_customers)
-        form_layout.addWidget(refresh_customers_btn)
+        # Customer Selection Row
+        cust_layout = QHBoxLayout()
+        cust_layout.addWidget(QLabel("Customer:"))
         
-        # Customer selection
-        form_layout.addWidget(QLabel("Customer:"))
         self.customer_combo = QComboBox()
+        self.customer_combo.setEditable(True)
+        self.customer_combo.setInsertPolicy(QComboBox.NoInsert)
+        self.customer_combo.completer().setCompletionMode(QCompleter.PopupCompletion)
+        self.customer_combo.completer().setFilterMode(Qt.MatchContains)
+        
         self.customer_combo.addItem("Walk-in Customer", 0)
-        self.refresh_customers()
-        form_layout.addWidget(self.customer_combo)
+        self.refresh_customers() # Populate
+        cust_layout.addWidget(self.customer_combo, 1) # Stretch combo
         
+        refresh_customers_btn = QPushButton("Refresh")
+        refresh_customers_btn.clicked.connect(self.refresh_customers)
+        cust_layout.addWidget(refresh_customers_btn)
         
-        # Items form
-        form_layout.addWidget(QLabel("Items:"))
+        group_layout.addLayout(cust_layout)
+        
+        # Items Section
+        group_layout.addWidget(QLabel("Items:"))
         self.items_table = QTableWidget()
-        self.items_table.setColumnCount(4)
-        self.items_table.setHorizontalHeaderLabels(["Product", "Quantity", "Unit Price", "Total"])
-        # self.items_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        self.items_table.setColumnCount(5)
+        self.items_table.setHorizontalHeaderLabels(["Product", "Quantity", "Unit Price", "Total", "Action"])
+        
         header = self.items_table.horizontalHeader()
-
-
         header.setSectionResizeMode(0, QHeaderView.Stretch)          # Product
         header.setSectionResizeMode(1, QHeaderView.ResizeToContents) # Quantity
         header.setSectionResizeMode(2, QHeaderView.ResizeToContents) # Unit Price
         header.setSectionResizeMode(3, QHeaderView.ResizeToContents) # Total
-
+        header.setSectionResizeMode(4, QHeaderView.ResizeToContents) # Action
         
-                
         self.items_table.setWordWrap(False)
         self.items_table.setTextElideMode(Qt.ElideRight)
-        self.items_table.setFont(QFont("Arial", 14))
-        self.items_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.items_table.verticalHeader().setDefaultSectionSize(32)
+        # self.items_table.setMinimumHeight(200) # Optional: ensure it has some height
 
-        form_layout.addWidget(self.items_table)
+        group_layout.addWidget(self.items_table)
         
         # Add item button
         add_item_btn = QPushButton("Add Item")
         add_item_btn.clicked.connect(self.add_item_row)
-        form_layout.addWidget(add_item_btn)
+        group_layout.addWidget(add_item_btn)
         
-        # Payment details
-        form_layout.addWidget(QLabel("Payment Details:"))
+        # Divider or spacing
+        group_layout.addSpacing(10)
         
+        # Payment details Group (Nested or just layout?) 
+        # Let's use a nested layout for payment
+        payment_group = QGroupBox("Payment Details")
         payment_layout = QFormLayout()
+        
         self.payment_method = QComboBox()
         self.payment_method.addItems(["Cash", "Card", "Mobile Payment"])
         self.payment_method.currentTextChanged.connect(self.on_payment_method_changed)
@@ -86,32 +93,48 @@ class SalesTab(QWidget):
         payment_layout.addRow("Paid Amount:", self.paid_amount)
         
         self.due_amount_label = QLabel("₹0.00")
+        self.due_amount_label.setFont(QFont("Arial", 10, QFont.Bold))
         payment_layout.addRow("Due Amount:", self.due_amount_label)
         
-        form_layout.addLayout(payment_layout)
+        payment_group.setLayout(payment_layout)
+        group_layout.addWidget(payment_group)
         
-        # Total amount
+        # Date field
+        date_layout = QFormLayout()
+        self.sale_date_input = QDateEdit()
+        self.sale_date_input.setDate(QDate.currentDate())
+        self.sale_date_input.setCalendarPopup(True)
+        date_layout.addRow("Sale Date:", self.sale_date_input)
+        group_layout.addLayout(date_layout)
+        
+        # Total Summary
+        total_layout = QHBoxLayout()
+        total_layout.addStretch()
         self.total_label = QLabel("Total: ₹0.00")
-        form_layout.addWidget(self.total_label)
+        self.total_label.setFont(QFont("Arial", 14, QFont.Bold))
+        self.total_label.setStyleSheet("color: #3a86ff;") # Accent color for total
+        total_layout.addWidget(self.total_label)
+        group_layout.addLayout(total_layout)
         
         # Submit button
         submit_btn = QPushButton("Record Sale")
+        submit_btn.setFont(QFont("Arial", 11, QFont.Bold))
+        submit_btn.setMinimumHeight(40)
         submit_btn.clicked.connect(self.record_sale)
-        form_layout.addWidget(submit_btn)
-        
-        
+        group_layout.addWidget(submit_btn)
+
+        sale_group.setLayout(group_layout)
+        form_layout.addWidget(sale_group)
         
         form_widget.setLayout(form_layout)
-        
-        form_font = QFont("Arial", 15)
 
-        self.customer_combo.setFont(form_font)
-        self.payment_method.setFont(form_font)
-        self.paid_amount.setFont(form_font)
-        self.due_amount_label.setFont(QFont("Arial", 15, QFont.Bold))
-        self.total_label.setFont(QFont("Arial", 15, QFont.Bold))
+        # self.customer_combo.setFont(form_font)
+        # self.payment_method.setFont(form_font)
+        # self.paid_amount.setFont(form_font)
+        # self.due_amount_label.setFont(QFont("Arial", 15, QFont.Bold))
+        # self.total_label.setFont(QFont("Arial", 15, QFont.Bold))
 
-        layout.addWidget(form_widget, 2)
+        splitter.addWidget(form_widget)
         
         # Right side - recent sales
         sales_widget = QWidget()
@@ -131,27 +154,90 @@ class SalesTab(QWidget):
         self.sales_table.setHorizontalHeaderLabels(["Date", "Customer", "Amount", "Paid", "Due", "Delete"])
         self.sales_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         
-        self.sales_table.setFont(QFont("Arial", 14))
-        self.sales_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
+        # self.sales_table.setFont(QFont("Arial", 14))
+        # self.sales_table.horizontalHeader().setFont(QFont("Arial", 15, QFont.Bold))
         self.sales_table.verticalHeader().setDefaultSectionSize(32)
 
         sales_layout.addWidget(self.sales_table)
         
         sales_widget.setLayout(sales_layout)
-        layout.addWidget(sales_widget, 3)
+        splitter.addWidget(sales_widget)
+        
+        # Set initial stretch factors (2:3 ratio)
+        splitter.setStretchFactor(0, 2)
+        splitter.setStretchFactor(1, 3)
+        
+        layout.addWidget(splitter)
         
         self.setLayout(layout)
+        
+        # Auto-select on focus & Enter navigation for payment fields
+        # Customer → (items handled separately) → Method → Paid Amount → Date → Submit
+        setup_auto_select([self.paid_amount])
+        setup_form_navigation([self.payment_method, self.paid_amount, self.sale_date_input], submit_btn)
+        
+        # Enter on customer combo → focus first item row's product
+        self.customer_combo.lineEdit().returnPressed.connect(self._focus_first_product)
+        
+        # Direct event filter for customer combo auto-clear + Tab on quantity
+        self.customer_combo.lineEdit().installEventFilter(self)
         
         # Add initial item row
         self.add_item_row()
         self.update_recent_sales()
+    
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.customer_combo.setFocus()
+        QTimer.singleShot(50, self.customer_combo.clearEditText)
+    
+    def eventFilter(self, obj, event):
+        # Customer combo: clear text on focus
+        if obj == self.customer_combo.lineEdit() and event.type() == QEvent.FocusIn:
+            QTimer.singleShot(50, self.customer_combo.clearEditText)
+            return False
+        
+        # Product combo in item row: Enter → focus quantity in same row
+        if isinstance(obj, QComboBox) and event.type() == QEvent.KeyPress:
+            if event.key() in (Qt.Key_Return, Qt.Key_Enter):
+                row = self.get_widget_row(obj)
+                if row is not None:
+                    qty = self.items_table.cellWidget(row, 1)
+                    if qty:
+                        qty.setFocus()
+                        QTimer.singleShot(0, qty.selectAll)
+                        return True
+        
+        # Quantity spinbox: select all on focus
+        if isinstance(obj, QDoubleSpinBox) and event.type() == QEvent.FocusIn:
+            QTimer.singleShot(0, obj.selectAll)
+            return False
+        
+        # Quantity spinbox: Space → add new item row
+        if isinstance(obj, QDoubleSpinBox) and event.type() == QEvent.KeyPress:
+            if event.key() == Qt.Key_Space:
+                row = self.get_widget_row(obj)
+                if row is not None:
+                    self.add_item_row()
+                    return True
+        
+        return super().eventFilter(obj, event)
+    
+    def _focus_first_product(self):
+        """Focus the product combo in the first item row."""
+        if self.items_table.rowCount() > 0:
+            product_combo = self.items_table.cellWidget(0, 0)
+            if product_combo:
+                product_combo.setFocus()
     
     def refresh_customers(self):
         self.customer_combo.clear()
         self.customer_combo.addItem("Walk-in Customer", 0)
         customers = self.manager.get_customers()
         for customer in customers:
-            self.customer_combo.addItem(customer['name'], customer['id'])
+            # Include name AND phone to handle duplicate names
+            display_text = f"{customer['name']} ({customer['phone']})"
+            self.customer_combo.addItem(display_text, customer['id'])
     
     def add_item_row(self):
         row = self.items_table.rowCount()
@@ -176,21 +262,58 @@ class SalesTab(QWidget):
         
         total_label = QLabel("₹0.00")
         
+        delete_btn = QPushButton("X")
+        delete_btn.setProperty("danger", True)
+        delete_btn.setMaximumWidth(40)
+        delete_btn.clicked.connect(self.remove_item_row)
+
+        # Create a container widget for centering
+        delete_container = QWidget()
+        delete_layout = QHBoxLayout(delete_container)
+        delete_layout.addWidget(delete_btn)
+        delete_layout.setAlignment(Qt.AlignCenter)
+        delete_layout.setContentsMargins(0, 0, 0, 0)
+
         self.items_table.setCellWidget(row, 0, product_combo)
         self.items_table.setCellWidget(row, 1, quantity_input)
         self.items_table.setCellWidget(row, 2, price_input)
         self.items_table.setCellWidget(row, 3, total_label)
-        
-        product_combo.setFont(QFont("Arial", 14))
-        quantity_input.setFont(QFont("Arial", 14))
-        price_input.setFont(QFont("Arial", 14))
-        total_label.setFont(QFont("Arial", 14))
+        self.items_table.setCellWidget(row, 4, delete_container)
 
+        # Auto-select quantity on focus
+        setup_auto_select([quantity_input])
+        
+        # Enter on product → focus quantity
+        product_combo.installEventFilter(self)
+        
+        # Enter on quantity → focus payment method
+        quantity_input.lineEdit().returnPressed.connect(
+            lambda: self.payment_method.setFocus()
+        )
+        
+        # Tab on quantity → add new item row (handled in eventFilter)
+        quantity_input.installEventFilter(self)
         
         # Set the price based on the selected product
         if product_combo.count() > 0:
             product = product_combo.currentData()
             price_input.setValue(product['price'])
+        
+        # Auto-focus the product combo of this new row
+        product_combo.setFocus()
+
+    def remove_item_row(self):
+        sender = self.sender()
+        if not sender:
+            return
+        
+        row = self.get_widget_row(sender)
+        if row is None and sender.parent():
+            row = self.get_widget_row(sender.parent())
+            
+        if row is not None:
+            self.items_table.removeRow(row)
+            self.update_total()
     
     def update_item_price(self):
         sender = self.sender()
@@ -290,13 +413,26 @@ class SalesTab(QWidget):
             return
         
         total_amount = sum(item['quantity'] * item['price'] for item in items)
+        partial_payment = self.part_pay_input.value() if hasattr(self, 'part_pay_input') else 0 # Handle if exists
+        
         paid_amount = self.paid_amount.value()
         payment_method = self.payment_method.currentText()
         customer_id = self.customer_combo.currentData()
+        sale_date = self.sale_date_input.date().toString("yyyy-MM-dd")
+        
+        # Validate Customer Selection (since combo is editable)
+        if customer_id is None:
+            # Try to find by text if index is -1
+            index = self.customer_combo.findText(self.customer_combo.currentText(), Qt.MatchFixedString)
+            if index >= 0:
+                customer_id = self.customer_combo.itemData(index)
+            else:
+                 QMessageBox.warning(self, "Invalid Customer", "Please select a valid customer from the list.")
+                 return
         
         # Record sale
         try:
-            sale_id = self.manager.add_sale(customer_id, items, total_amount, paid_amount, payment_method)
+            sale_id = self.manager.add_sale(customer_id, items, total_amount, paid_amount, payment_method, sale_date)
             
             # Update customer credit if applicable
             if customer_id and customer_id != 0 and paid_amount < total_amount:
@@ -322,6 +458,7 @@ class SalesTab(QWidget):
             QMessageBox.critical(self, "Error", f"Failed to record sale: {str(e)}")
     
     def update_recent_sales(self):
+        self.sales_table.setSortingEnabled(False)
         self.sales_table.setRowCount(0)
         recent_sales = self.manager.get_sales(10)
         
@@ -331,19 +468,21 @@ class SalesTab(QWidget):
             
             customer_name = sale['customer_name'] if sale['customer_name'] else "Walk-in"
             
-            self.sales_table.setItem(row, 0, centered_item(sale['date'].strftime('%Y-%m-%d')))
+            self.sales_table.setItem(row, 0, date_item(sale['date']))
             self.sales_table.setItem(row, 1, centered_item(customer_name))
             self.sales_table.setItem(row, 2, centered_item("₹{:.2f}".format(sale['total_amount'])))
             self.sales_table.setItem(row, 3, centered_item("₹{:.2f}".format(sale['paid_amount'])))
             self.sales_table.setItem(row, 4, centered_item("₹{:.2f}".format(sale['due_amount'])))
             
             delete_btn = QPushButton("Delete")
+            delete_btn.setProperty("danger", True)
             delete_btn.clicked.connect(
                 lambda _, cid=sale["id"]: self.delete_sale(cid)
             )
             self.sales_table.setCellWidget(row, 5, delete_btn)
                         
-        self.sales_table.sortItems(0, Qt.AscendingOrder)
+        self.sales_table.setSortingEnabled(True)
+        self.sales_table.sortByColumn(0, Qt.AscendingOrder)
         
     def delete_sale(self, sale_id):
         reply = QMessageBox.warning(

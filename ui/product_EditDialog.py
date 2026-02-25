@@ -3,6 +3,7 @@ from PyQt5.QtWidgets import (QVBoxLayout,
                              QComboBox,QDoubleSpinBox, QMessageBox,
                              QFormLayout,QDialog,
                              QDialogButtonBox)
+from ui.utils import setup_auto_select, setup_form_navigation
 
 
 class ProductEditDialog(QDialog):
@@ -47,6 +48,13 @@ class ProductEditDialog(QDialog):
         layout.addWidget(button_box)
         
         self.setLayout(layout)
+        
+        # Auto-select on focus & Enter navigation
+        ok_btn = button_box.button(QDialogButtonBox.Ok)
+        form_fields = [self.name_input, self.price_input, self.unit_input, self.category_input]
+        setup_auto_select(form_fields)
+        setup_form_navigation(form_fields, ok_btn)
+        self.name_input.setFocus()
     
     def accept(self):
         name = self.name_input.text()
